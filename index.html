@@ -1,0 +1,1987 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/webp" href="assets/marca-hermes.webp" />
+<title>Biblioteca Hermes — Slides de História</title>
+<meta name="description" content="Acervo Hermes: decks de slides de História com profundidade historiográfica, fontes primárias, mapas conferidos e matriz BNCC. Para professores do 6º ao 9º ano. Pesquisa, texto e desenho instrucional de um professor de História e designer instrucional." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#070503;
+  --bg-2:#0c0906;
+  --panel:#171410;
+  --panel-2:#1e1a14;
+  --line:#2c2619;
+  --line-soft:#231e15;
+  --paper:#ede3cf;
+  --paper-dim:#cfc3ab;
+  --muted:#a79b83;
+  --faint:#7d7260;
+  --brass:#c9a35c;
+  --brass-bright:#e3c07c;
+  --oxblood:#9c4034;
+  --leaf:#3f6b52;
+  --slide-paper:#f3ecdb;
+  --slide-ink:#221c12;
+  --radius:14px;
+  --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0;background:var(--bg);color:var(--paper);
+  font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.6;
+  padding-bottom:var(--bottom-pad);
+  background-image:radial-gradient(1100px 500px at 85% -5%, rgba(201,163,92,.09), transparent 60%),radial-gradient(800px 420px at -10% 30%, rgba(156,64,52,.07), transparent 55%);
+}
+::selection{background:var(--brass);color:#171207}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+a{color:var(--brass-bright)}
+button{font-family:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.sec-head{max-width:760px;margin-bottom:40px}
+.sec-head .rule{width:56px;height:2px;background:var(--brass);margin-bottom:18px}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;margin:0 0 14px;font-weight:900;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:1.06rem;margin:0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 12px}
+
+/* ---------- header ---------- */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(13,11,8,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{display:flex;align-items:center;gap:26px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper);flex-shrink:0}
+.brand .seal{
+  width:42px;height:42px;border:1.5px solid var(--brass);border-radius:50%;
+  display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:900;font-size:1.25rem;color:var(--brass);
+  position:relative;flex-shrink:0;
+}
+.brand .seal::after{content:"";position:absolute;inset:3px;border:1px solid rgba(201,163,92,.35);border-radius:50%}
+.brand b{font-family:"Playfair Display",serif;font-size:1.32rem;letter-spacing:.14em;font-weight:900;line-height:1}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.58rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{
+  color:var(--paper-dim);text-decoration:none;font-size:.92rem;font-weight:500;
+  padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:8px;
+}
+.nav nav a:hover{color:var(--brass-bright);background:rgba(201,163,92,.07)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:12px 22px;border-radius:10px;border:1px solid transparent;
+  font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-brass{background:var(--brass);color:#1a1408}
+.btn-brass:hover{background:var(--brass-bright)}
+.btn-ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brass);color:var(--brass-bright)}
+.btn-sm{min-height:40px;padding:8px 16px;font-size:.88rem}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 64px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;font-weight:900;margin:0 0 20px;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--brass-bright)}
+.hero .lede{font-size:1.14rem;color:var(--paper-dim);max-width:34rem;margin:0 0 28px}
+.hero .lede strong{color:var(--paper)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.hero-search{
+  display:flex;gap:0;max-width:520px;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;
+}
+.hero-search input{
+  flex:1;min-width:0;background:transparent;border:0;color:var(--paper);
+  padding:14px 16px;font-size:.98rem;font-family:inherit;min-height:50px;
+}
+.hero-search input::placeholder{color:var(--faint)}
+.hero-search input:focus{outline:none}
+.hero-search:focus-within{border-color:var(--brass)}
+.hero-search button{
+  background:var(--panel-2);color:var(--brass-bright);border:0;border-left:1px solid var(--line);
+  padding:0 20px;font-weight:600;font-size:.92rem;min-height:50px;white-space:nowrap;
+}
+.hero-search button:hover{background:#282219}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-soft);margin-top:44px;max-width:640px}
+.hero-stats div{padding:16px 14px 0 0}
+.hero-stats b{display:block;font-family:"Playfair Display",serif;font-size:1.7rem;color:var(--paper);line-height:1}
+.hero-stats span{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.plate{
+  position:relative;border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--panel);
+  box-shadow:0 30px 60px rgba(0,0,0,.5);
+}
+.plate figure{margin:0;position:relative;overflow:hidden;border-radius:3px}
+.plate img{width:100%;height:430px;object-fit:cover;object-position:center 30%}
+.plate figcaption{
+  display:flex;justify-content:space-between;gap:12px;padding:12px 4px 2px;
+  font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--muted);letter-spacing:.05em;
+}
+.stamp{
+  position:absolute;top:26px;right:26px;z-index:2;transform:rotate(8deg);
+  border:2px solid var(--brass);color:var(--brass-bright);border-radius:6px;
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:7px 10px;background:rgba(13,11,8,.55);backdrop-filter:blur(3px);text-align:center;line-height:1.5;
+}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:14px 0;overflow:hidden;background:var(--bg-2)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 46s linear infinite}
+.marquee span{
+  font-family:"Playfair Display",serif;font-style:italic;font-size:1.02rem;color:var(--paper-dim);
+  padding:0 18px;white-space:nowrap;
+}
+.marquee i{color:var(--brass);font-style:normal}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){ .marquee-track{animation:none} }
+
+/* ---------- shelves ---------- */
+.shelves{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shelf{
+  text-align:left;background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px 20px;color:var(--paper);
+  position:relative;overflow:hidden;min-height:44px;
+}
+.shelf::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--brass),transparent 75%)}
+.shelf:hover{border-color:var(--brass)}
+.shelf .ano{font-family:"Playfair Display",serif;font-size:2.5rem;font-weight:900;line-height:1}
+.shelf .ano small{font-size:1.1rem;color:var(--brass);font-style:italic;font-weight:700}
+.shelf h3{font-size:1.02rem;margin:12px 0 6px;font-family:"Archivo",sans-serif;font-weight:700}
+.shelf p{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.shelf .meta{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--brass);letter-spacing:.08em;text-transform:uppercase}
+.shelf .go{margin-top:14px;display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:600;color:var(--brass-bright)}
+
+/* ---------- reading room / sample gallery ---------- */
+.reading{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.gallery-shell{position:relative}
+.gallery{
+  display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:8px 4px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.gallery::-webkit-scrollbar{display:none}
+.slide-card{
+  scroll-snap-align:start;flex:0 0 min(560px,86vw);
+  background:var(--slide-paper);color:var(--slide-ink);border-radius:8px;overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);cursor:zoom-in;border:0;text-align:left;padding:0;
+  display:flex;flex-direction:column;
+}
+.slide-frame{aspect-ratio:16/9.4;display:flex;flex-direction:column;position:relative}
+.slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,6,.18),rgba(16,12,6,.78) 78%)}
+.slide-top{
+  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+}
+.slide-cover-body{position:relative;z-index:2;margin-top:auto;padding:0 22px 20px;color:#f6efdd}
+.slide-cover-body h3{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.08;margin:0 0 8px;font-weight:900}
+.slide-cover-body p{margin:0;font-size:.94rem;color:#e5dcc4;max-width:26rem}
+.slide-body{padding:20px 22px 16px;display:flex;flex-direction:column;height:100%}
+.slide-body .s-kicker{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6a25;margin-bottom:8px}
+.slide-body h3{font-size:1.42rem;line-height:1.15;margin:0 0 10px;font-weight:900;color:#241c0e}
+.slide-body p{font-size:.92rem;line-height:1.55;color:#3d3423;margin:0 0 10px}
+.slide-body p strong{color:#1d1608}
+.slide-body blockquote{
+  margin:6px 0 10px;padding:12px 14px;background:#eadfc6;border-left:3px solid var(--oxblood);
+  font-family:"Playfair Display",serif;font-style:italic;font-size:1rem;line-height:1.45;color:#33270f;
+}
+.slide-body ul{margin:0 0 8px;padding-left:18px;font-size:.9rem;color:#3d3423;line-height:1.55}
+.slide-body .timeline{list-style:none;padding:0;margin:2px 0 8px}
+.slide-body .timeline li{display:flex;gap:12px;padding:7px 0;border-bottom:1px dashed #cbbd97;font-size:.9rem}
+.slide-body .timeline b{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#8a3a2c;min-width:74px}
+.slide-foot{
+  margin-top:auto;padding:11px 22px;border-top:1px solid #ddd0b2;background:#efe6cf;
+  font-family:"IBM Plex Mono",monospace;font-size:.64rem;color:#6d5f3d;letter-spacing:.03em;line-height:1.5;
+  display:flex;justify-content:space-between;gap:14px;
+}
+.slide-foot .pg{color:#8a3a2c;font-weight:600;white-space:nowrap}
+.on-dark{color:#f6efdd}
+.on-dark .slide-top{color:#e9dfc6}
+.chip-light{background:rgba(13,11,8,.55);color:#f0e6cb;padding:4px 9px;border-radius:99px;backdrop-filter:blur(3px)}
+.gal-controls{display:flex;align-items:center;gap:16px;margin-top:6px}
+.gal-btn{
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:var(--paper);font-size:1.15rem;display:grid;place-items:center;flex-shrink:0;
+}
+.gal-btn:hover{border-color:var(--brass);color:var(--brass-bright)}
+.gal-btn:disabled{opacity:.35;cursor:default}
+.gal-progress{flex:1;height:3px;background:var(--line-soft);border-radius:99px;overflow:hidden}
+.gal-progress i{display:block;height:100%;background:var(--brass);width:12%;transition:width .25s ease}
+.gal-count{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);min-width:86px;text-align:right}
+.gal-hint{font-size:.84rem;color:var(--faint);margin-top:12px}
+
+/* ---------- catalog ---------- */
+.cat-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.cat-search{
+  flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:48px;
+}
+.cat-search:focus-within{border-color:var(--brass)}
+.cat-search input{flex:1;min-width:0;background:transparent;border:0;color:var(--paper);font-size:.96rem;font-family:inherit;min-height:44px}
+.cat-search input:focus{outline:none}
+.cat-search input::placeholder{color:var(--faint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  min-height:40px;padding:8px 15px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--paper-dim);font-size:.88rem;font-weight:600;
+}
+.chip:hover{border-color:var(--brass)}
+.chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#1a1408}
+.cat-count{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);margin:4px 0 22px;letter-spacing:.05em}
+.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.deck{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.deck:hover{border-color:#453a24}
+.deck-cover{position:relative;height:172px;overflow:hidden}
+.deck-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.deck:hover .deck-cover img{transform:scale(1.04)}
+@media (prefers-reduced-motion: reduce){ .deck:hover .deck-cover img{transform:none} }
+.deck-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,11,8,.72))}
+.status{
+  position:absolute;top:12px;left:12px;z-index:2;font-family:"IBM Plex Mono",monospace;font-size:.64rem;
+  letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:99px;
+}
+.status.ok{background:var(--leaf);color:#eaf5ee}
+.status.soon{background:rgba(13,11,8,.72);color:var(--brass-bright);border:1px solid var(--brass)}
+.callno{
+  position:absolute;bottom:10px;left:14px;z-index:2;font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem;color:#efe6cd;letter-spacing:.06em;
+}
+.deck-body{padding:20px 20px 18px;display:flex;flex-direction:column;flex:1}
+.deck-body h3{font-size:1.28rem;line-height:1.2;margin:0 0 8px;font-weight:700}
+.deck-body>p{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.ficha{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:7px;margin-bottom:18px}
+.ficha div{display:flex;gap:10px;font-size:.82rem;line-height:1.45}
+.ficha dt{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);min-width:74px;padding-top:3px;flex-shrink:0}
+.ficha dd{margin:0;color:var(--paper-dim)}
+.deck-actions{margin-top:auto;display:flex;gap:9px}
+.deck-actions .btn{flex:1}
+.empty{
+  display:none;border:1px dashed var(--line);border-radius:var(--radius);padding:38px 24px;text-align:center;color:var(--muted);
+}
+.empty.show{display:block}
+.empty b{color:var(--paper);font-family:"Playfair Display",serif;font-size:1.2rem;display:block;margin-bottom:6px}
+
+/* ---------- featured ficha ---------- */
+.ficha-section{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.ficha-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
+.ficha-photo{position:relative}
+.ficha-photo img{width:100%;height:520px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.ficha-photo figcaption{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--faint);margin-top:10px;line-height:1.6}
+.libcard{
+  background:var(--slide-paper);color:var(--slide-ink);border-radius:6px;padding:30px 30px 24px;
+  box-shadow:0 24px 50px rgba(0,0,0,.5);position:relative;
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,95,40,.14) 33px 34px);
+}
+.libcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--oxblood);border-radius:6px 0 0 6px}
+.libcard .lc-head{display:flex;justify-content:space-between;gap:14px;border-bottom:2px solid #b49b5e;padding-bottom:12px;margin-bottom:16px}
+.libcard .lc-head b{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a3a2c}
+.libcard .lc-head span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:#6d5f3d}
+.libcard h3{font-size:1.7rem;line-height:1.12;margin:0 0 4px;font-weight:900;color:#241c0e}
+.libcard .lc-sub{font-family:"Playfair Display",serif;font-style:italic;color:#5c4c26;margin:0 0 18px}
+.libcard dl{display:grid;gap:0;margin:0}
+.libcard .row{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid rgba(120,95,40,.25)}
+.libcard dt{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#8a6a25;padding-top:3px}
+.libcard dd{margin:0;font-size:.9rem;line-height:1.55;color:#3d3423}
+.libcard dd ul{margin:0;padding-left:17px}
+.libcard .lc-foot{margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:#6d5f3d;line-height:1.6}
+
+/* ---------- method ---------- */
+.method{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step{padding:26px 22px;background:var(--panel);border-right:1px solid var(--line-soft)}
+.step:last-child{border-right:0}
+.step .n{font-family:"Playfair Display",serif;font-style:italic;font-size:1.9rem;color:var(--brass);line-height:1}
+.step h3{font-family:"Archivo",sans-serif;font-size:1rem;margin:12px 0 8px;font-weight:700}
+.step p{color:var(--muted);font-size:.87rem;margin:0}
+.bncc-band{
+  margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  background:linear-gradient(120deg,rgba(201,163,92,.09),transparent 55%),var(--panel);
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;
+}
+.bncc-band h3{font-size:1.45rem;margin:0 0 10px}
+.bncc-band p{color:var(--muted);margin:0;font-size:.95rem}
+.bncc-codes{display:grid;gap:12px}
+.code-card{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px}
+.code-card b{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--brass-bright);letter-spacing:.06em}
+.code-card p{font-size:.86rem;color:var(--paper-dim);margin:5px 0 0}
+
+/* ---------- includes ---------- */
+.includes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.inc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.inc .fmt{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}
+.inc h3{font-family:"Archivo",sans-serif;font-size:1.02rem;margin:10px 0 7px;font-weight:700}
+.inc p{color:var(--muted);font-size:.88rem;margin:0}
+
+/* ---------- acquire ---------- */
+.acquire{background:var(--bg-2);border-top:1px solid var(--line-soft)}
+.acquire-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.steps-ol{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:passo}
+.steps-ol li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.steps-ol li:last-child{border-bottom:0}
+.steps-ol .num{
+  font-family:"Playfair Display",serif;font-style:italic;font-size:1.6rem;color:var(--brass);
+  line-height:1;min-width:34px;
+}
+.steps-ol h3{font-family:"Archivo",sans-serif;font-size:1rem;margin:0 0 5px;font-weight:700}
+.steps-ol p{color:var(--muted);font-size:.92rem;margin:0}
+.order-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.order-card h3{font-size:1.35rem;margin:0 0 6px}
+.order-card>p{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.order-card label{display:block;font-size:.82rem;font-weight:600;color:var(--paper-dim);margin:0 0 7px}
+.order-card select,.order-card input[type="text"]{
+  width:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;color:var(--paper);
+  padding:12px 13px;font-size:.95rem;font-family:inherit;min-height:48px;margin-bottom:16px;
+}
+.order-card select:focus,.order-card input[type="text"]:focus{outline:none;border-color:var(--brass)}
+.order-actions{display:grid;gap:10px}
+.order-note{font-size:.8rem;color:var(--faint);margin:14px 0 0;line-height:1.55}
+.copied{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--brass-bright);min-height:1.2em}
+
+/* ---------- faq / about ---------- */
+.faq-list{display:grid;gap:10px;max-width:820px}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.faq summary{
+  list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;font-size:1rem;min-height:52px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:"Playfair Display",serif;font-size:1.4rem;color:var(--brass);line-height:1}
+details.faq[open ] summary::after{content:"–"}
+details.faq .a{padding:0 20px 18px;color:var(--muted);font-size:.94rem}
+details.faq .a p{margin:0}
+.about-band{
+  display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--panel);
+}
+.about-band .avatar{
+  width:92px;height:92px;border-radius:50%;border:1.5px solid var(--brass);display:grid;place-items:center;
+  font-family:"Playfair Display",serif;font-size:2rem;font-weight:900;color:var(--brass);flex-shrink:0;
+}
+.about-band h3{margin:0 0 8px;font-size:1.4rem}
+.about-band p{color:var(--muted);margin:0;font-size:.96rem;max-width:56rem}
+
+footer.site{border-top:1px solid var(--line-soft);padding:40px 0 46px;background:var(--bg-2)}
+.foot{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+.foot p{color:var(--faint);font-size:.84rem;margin:6px 0 0;max-width:30rem}
+.foot nav{display:flex;gap:6px;flex-wrap:wrap}
+.foot nav a{color:var(--muted);text-decoration:none;font-size:.88rem;padding:9px 10px;min-height:38px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--brass-bright)}
+
+/* ---------- lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:100;background:rgba(8,6,4,.93);display:none;
+  align-items:center;justify-content:center;padding:22px;
+}
+.lightbox.open{display:flex}
+.lightbox .lb-inner{width:min(1020px,100%)}
+.lightbox .slide-card{flex:none;width:100%;cursor:default}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.lb-bar span{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.lb-close{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:var(--paper);font-size:1.2rem;display:grid;place-items:center;
+}
+.lb-close:hover{border-color:var(--brass);color:var(--brass-bright)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} }
+
+
+/* ---------- vitrine (locked preview) ---------- */
+.vitrine{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vit-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.vit-cover{position:relative;height:210px;overflow:hidden}
+.vit-cover img{width:100%;height:100%;object-fit:cover}
+.vit-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(13,11,8,.78))}
+.vit-cover .callno{position:absolute;bottom:10px;left:14px;z-index:2}
+.vit-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.vit-body h3{font-size:1.25rem;margin:0 0 8px;line-height:1.2}
+.vit-body>p{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.vit-inside{list-style:none;margin:0 0 16px;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:6px}
+.vit-inside li{font-size:.86rem;color:var(--paper-dim);display:flex;gap:8px;align-items:baseline}
+.vit-inside li::before{content:"·";color:var(--brass);font-weight:700}
+.locked-strip{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
+.locked-strip .blurred{filter:blur(5px);opacity:.55;padding:14px 16px;font-size:.86rem;color:var(--paper-dim);line-height:1.5;user-select:none}
+.locked-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(13,11,8,.45);font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-bright)}
+.lock-ico{width:30px;height:30px;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-size:.85rem;letter-spacing:0}
+.vit-price{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft)}
+.vit-price b{font-family:"Playfair Display",serif;font-size:1.5rem;color:var(--paper)}
+.vit-price span{display:block;font-size:.74rem;color:var(--faint)}
+.price-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;color:var(--brass-bright);text-transform:uppercase}
+
+/* ---------- pricing / comprar ---------- */
+.buy-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.buy-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+.buy-card.featured{border-color:var(--brass);background:linear-gradient(140deg,rgba(201,163,92,.12),transparent 60%),var(--panel);position:relative}
+.best-badge{position:absolute;top:-13px;left:24px;background:var(--brass);color:#1a1408;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.buy-card h3{font-size:1.5rem;margin:0 0 6px}
+.buy-card .sub{color:var(--muted);font-size:.94rem;margin:0 0 18px}
+.buy-price{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.buy-price b{font-family:"Playfair Display",serif;font-size:3rem;line-height:1;color:var(--paper)}
+.buy-price span{color:var(--muted);font-size:.88rem}
+.buy-once{font-size:.8rem;color:var(--faint);margin:0 0 20px}
+.buy-list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px}
+.buy-list li{display:flex;gap:10px;font-size:.93rem;color:var(--paper-dim)}
+.buy-list li::before{content:"—";color:var(--brass)}
+.buy-card .btn{margin-top:auto}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.how .num{font-family:"Playfair Display",serif;font-style:italic;font-size:1.5rem;color:var(--brass);line-height:1}
+.how h3{font-family:"Archivo",sans-serif;font-size:1rem;margin:10px 0 6px}
+.how p{color:var(--muted);font-size:.88rem;margin:0}
+
+/* ---------- catalog banner ---------- */
+.full-banner{border:1px solid var(--brass);border-radius:var(--radius);padding:22px 26px;margin-bottom:26px;background:linear-gradient(120deg,rgba(201,163,92,.13),transparent 60%),var(--panel);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.full-banner h3{margin:0 0 4px;font-size:1.3rem}
+.full-banner p{margin:0;color:var(--muted);font-size:.92rem;max-width:38rem}
+.full-banner .fb-price{text-align:right}
+.full-banner .fb-price b{font-family:"Playfair Display",serif;font-size:2.1rem;display:block;line-height:1}
+.full-banner .fb-price span{font-size:.76rem;color:var(--muted)}
+.deck-inc{font-size:.78rem;color:var(--faint);margin:10px 0 0}
+.add-cart.added{background:var(--leaf);border-color:var(--leaf);color:#eaf5ee}
+
+/* ---------- cart ---------- */
+.cart-fab{position:fixed;right:18px;bottom:calc(18px + var(--bottom-pad));z-index:80;background:var(--brass);color:#1a1408;border:0;border-radius:99px;min-height:54px;padding:12px 20px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.cart-fab:hover{background:var(--brass-bright)}
+.cart-fab .cart-count{background:#1a1408;color:var(--brass-bright);border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
+.cart-overlay{position:fixed;inset:0;background:rgba(8,6,4,.7);z-index:90;display:none}
+.cart-overlay.open{display:block}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:var(--bg-2);border-left:1px solid var(--line);z-index:95;transform:translateX(105%);transition:transform .3s ease,visibility 0s .3s;visibility:hidden;display:flex;flex-direction:column;padding-bottom:var(--bottom-pad)}
+.cart-drawer.open{transform:none;visibility:visible;transition:transform .3s ease}
+@media (prefers-reduced-motion: reduce){ .cart-drawer{transition:none} }
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.cart-head h3{margin:0;font-size:1.3rem}
+.cart-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--paper);font-size:1.15rem}
+.cart-items{flex:1;overflow-y:auto;padding:16px 22px;display:grid;gap:12px;align-content:start}
+.cart-item{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cart-item .ci-info{flex:1}
+.cart-item b{display:block;font-size:.95rem;line-height:1.35}
+.cart-item span{font-size:.8rem;color:var(--muted)}
+.cart-item .ci-price{font-family:"IBM Plex Mono",monospace;font-size:.88rem;color:var(--brass-bright);white-space:nowrap}
+.ci-remove{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;min-height:36px;padding:5px 11px;font-size:.8rem}
+.ci-remove:hover{color:#e8a09a;border-color:var(--oxblood)}
+.cart-empty{color:var(--muted);font-size:.93rem;border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center}
+.cart-upsell{margin:0 22px 14px;border:1px solid var(--brass);border-radius:12px;padding:16px 18px;background:linear-gradient(120deg,rgba(201,163,92,.13),transparent 65%),var(--panel)}
+.cart-upsell b{font-family:"Playfair Display",serif;font-size:1.08rem;display:block;margin-bottom:4px}
+.cart-upsell p{margin:0 0 12px;color:var(--muted);font-size:.85rem}
+.cart-foot{border-top:1px solid var(--line);padding:18px 22px 22px;display:grid;gap:12px}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline}
+.cart-total span{color:var(--muted);font-size:.9rem}
+.cart-total b{font-family:"Playfair Display",serif;font-size:1.7rem}
+.order-fallback{display:none;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel)}
+.order-fallback.show{display:grid;gap:10px}
+.order-fallback p{margin:0;font-size:.85rem;color:var(--muted)}
+.order-fallback textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:.76rem;padding:10px;min-height:110px;resize:vertical}
+.wa-ico{width:18px;height:18px;flex-shrink:0}
+
+@media (max-width:1020px){
+  .vitrine{grid-template-columns:1fr 1fr}
+  .buy-grid{grid-template-columns:1fr}
+  .how-steps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .vitrine{grid-template-columns:1fr}
+  .full-banner .fb-price{text-align:left}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .shelves{grid-template-columns:repeat(2,1fr)}
+  .decks{grid-template-columns:repeat(2,1fr)}
+  .method{grid-template-columns:repeat(2,1fr)}
+  .step{border-bottom:1px solid var(--line-soft)}
+  .includes{grid-template-columns:repeat(2,1fr)}
+  .ficha-grid,.acquire-grid,.bncc-band{grid-template-columns:1fr}
+  .ficha-photo img{height:340px}
+}
+@media (max-width:760px){
+  section{padding:60px 0}
+  .nav nav{display:none}
+  .hero{padding:48px 0 52px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .plate img{height:300px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .decks{grid-template-columns:1fr}
+  .method{grid-template-columns:1fr}
+  .about-band{grid-template-columns:1fr}
+  .libcard{padding:24px 20px}
+  .libcard .row{grid-template-columns:1fr;gap:3px}
+  .slide-card{flex-basis:88vw}
+}
+@media (max-width:480px){
+  .shelves,.includes{grid-template-columns:1fr}
+  .hero-cta .btn{flex:1}
+  .brand small{display:none}
+}
+
+/* ============================================================
+   CASA EDITORIAL — brasão, cinema, contraste, movimento
+   ============================================================ */
+html,body{overflow-x:clip}
+
+/* grão de papel sobre a página inteira */
+body::after{
+  content:"";position:fixed;inset:0;z-index:120;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ---------- marca: brasão com H alado ---------- */
+.brand .mark{width:50px;height:50px;flex-shrink:0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--brass),0 4px 12px rgba(0,0,0,.35)}
+.di-mark{width:64px;height:64px;flex-shrink:0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--brass),0 6px 16px rgba(0,0,0,.45)}
+.brand b{font-size:1.42rem}
+
+/* ---------- hero cinematográfico ---------- */
+.hero{padding:0;min-height:min(94svh,900px);display:flex;align-items:flex-end;background:#070503}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg .px{position:absolute;inset:-7% 0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 20%;animation:kenburns 32s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.17)}}
+.hero-shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(7,5,3,.66) 0%,rgba(7,5,3,.34) 38%,rgba(7,5,3,.94) 90%),
+  linear-gradient(92deg,rgba(7,5,3,.82) 0%,rgba(7,5,3,.25) 62%,transparent 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:132px 20px 46px}
+.hero-content{max-width:660px}
+.hero h1{font-size:clamp(2.9rem,7.4vw,5.5rem);text-shadow:0 4px 34px rgba(0,0,0,.65)}
+.hero h1 em{
+  font-style:italic;
+  background:linear-gradient(100deg,#f2dda6 10%,#c9a35c 48%,#96762f 90%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--brass-bright);
+}
+.hero .lede{text-shadow:0 2px 16px rgba(0,0,0,.75);max-width:36rem}
+.hero-byline{
+  font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--paper-dim);margin:0 0 26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.hero-byline::before{content:"";width:34px;height:1px;background:var(--brass);flex-shrink:0}
+.hero-byline b{color:var(--brass-bright);font-weight:600}
+.hero-search{background:rgba(16,13,9,.9);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.hero-stats{border-top-color:rgba(201,163,92,.35);max-width:660px}
+.hero-stats b{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero-credit{
+  margin:30px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.08em;
+  color:rgba(237,227,207,.55);text-transform:uppercase;
+}
+.exlibris{position:absolute;right:36px;bottom:36px;width:176px;height:176px;z-index:3}
+.exlibris img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--brass),0 18px 44px rgba(0,0,0,.65)}
+@media (max-width:760px){
+  .hero-inner{padding:104px 20px 40px}
+  .exlibris{display:none}
+  .hero h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+}
+
+/* ---------- letreiro ---------- */
+.marquee{
+  padding:20px 0;background:#0a0805;
+  border-top:1px solid rgba(201,163,92,.65);border-bottom:1px solid rgba(201,163,92,.65);
+}
+.marquee span{font-size:1.32rem;color:var(--paper)}
+.marquee i{color:var(--brass);font-size:.95rem;vertical-align:.18em}
+
+/* ---------- interlúdios de pintura ---------- */
+.interlude{position:relative;overflow:hidden;min-height:480px;height:64vh;display:flex;align-items:flex-end;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.interlude .px{position:absolute;inset:-9% 0;will-change:transform}
+.interlude .px img{width:100%;height:100%;object-fit:cover;object-position:center 32%;animation:kenburns 36s ease-in-out infinite alternate-reverse}
+.interlude-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,5,3,.42),rgba(7,5,3,.08) 42%,rgba(7,5,3,.9) 96%),linear-gradient(90deg,rgba(7,5,3,.55),transparent 60%)}
+.interlude-inner{position:relative;z-index:2;margin:0;padding:0 20px 44px;max-width:1180px;width:100%;margin-inline:auto}
+.interlude-inner blockquote{
+  margin:0 0 16px;font-family:"Playfair Display",serif;font-style:italic;font-weight:700;
+  font-size:clamp(1.7rem,4.4vw,3.1rem);line-height:1.14;color:#f7efdb;max-width:22em;
+  text-shadow:0 4px 30px rgba(0,0,0,.7);
+}
+.interlude-inner figcaption{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(237,227,207,.72)}
+@media (max-width:760px){ .interlude{min-height:400px;height:56vh} }
+
+/* ---------- ficha em pergaminho (bloco claro) ---------- */
+.ficha-section{background:var(--slide-paper);color:var(--slide-ink)}
+.ficha-section .sec-head h2{color:#211806}
+.ficha-section .sec-head p{color:#5d4f30}
+.ficha-section .kicker{color:#8a3a2c}
+.ficha-section .sec-head .rule{background:var(--oxblood)}
+.ficha-section .ficha-photo img{border-color:#c9b98d;box-shadow:0 24px 50px rgba(43,32,10,.35)}
+.ficha-section .ficha-photo figcaption{color:#6d5f3d}
+.ficha-section .libcard{border:1px solid #d9c9a1}
+
+/* ---------- movimento nos cards ---------- */
+.deck,.vit-card,.shelf,.inc{transition:transform .38s cubic-bezier(.2,.7,.25,1),box-shadow .38s ease,border-color .38s ease}
+.deck:hover,.vit-card:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(0,0,0,.55);border-color:var(--brass)}
+.shelf:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,.5)}
+.shelf:hover .ano{color:var(--brass-bright)}
+.inc:hover{transform:translateY(-4px);border-color:#453a24}
+.buy-card.featured{overflow:hidden}
+.buy-card.featured::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(227,192,124,.16) 50%,transparent 66%);
+  transform:translateX(-130%);transition:transform 1.15s ease;
+}
+.buy-card.featured:hover::after{transform:translateX(130%)}
+
+/* ---------- faixa de desenho instrucional ---------- */
+.di-band{
+  border:1px solid var(--brass);border-radius:var(--radius);padding:26px 28px;
+  background:linear-gradient(120deg,rgba(201,163,92,.12),transparent 58%),var(--panel);
+  display:flex;gap:22px;align-items:flex-start;
+}
+.di-band h3{font-size:1.4rem;margin:2px 0 8px}
+.di-band p{color:var(--muted);margin:0;font-size:.96rem;max-width:62rem}
+@media (max-width:760px){ .di-band{flex-direction:column;gap:14px;padding:22px} }
+
+.sec-head h2{font-size:clamp(2.1rem,4.8vw,3.3rem)}
+
+@media (prefers-reduced-motion: reduce){
+  .hero-bg img,.interlude .px img{animation:none}
+  .deck:hover,.vit-card:hover,.shelf:hover,.inc:hover{transform:none}
+  .buy-card.featured::after{display:none}
+}
+
+/* ============================================================
+   CALIBRAGEM — alto contraste claro/escuro, cor viva, sem luto
+   Blocos luminosos de pergaminho alternam com faixas escuras;
+   dourado vira acento, oxblood pontua, e as pinturas mandam na cor.
+   ============================================================ */
+body{
+  background:#f2ead7;color:#241b0e;
+  background-image:radial-gradient(1100px 500px at 85% -5%, rgba(201,163,92,.16), transparent 60%),radial-gradient(800px 420px at -10% 30%, rgba(156,64,52,.08), transparent 55%);
+}
+
+/* cabeçalho claro, de papelaria fina */
+header.site{background:rgba(247,240,223,.92);border-bottom:1px solid #d9c89e}
+header.site .brand{color:#241b0e}
+header.site .brand small{color:#7d6c47}
+header.site .nav nav a{color:#4c3e22}
+header.site .nav nav a:hover{color:#8a3a2c;background:rgba(201,163,92,.16)}
+
+/* letreiro em oxblood: cor viva abrindo a página */
+.marquee{background:#7e2f24;border-top:1px solid #5f231b;border-bottom:1px solid #5f231b}
+.marquee span{color:#f8efdb}
+.marquee i{color:var(--brass-bright)}
+
+/* pinturas com a cor estourada, véu mais leve */
+.hero-bg img,.interlude .px img{filter:saturate(1.22) contrast(1.06)}
+.hero-shade{background:
+  linear-gradient(180deg,rgba(7,5,3,.48) 0%,rgba(7,5,3,.16) 38%,rgba(7,5,3,.9) 92%),
+  linear-gradient(92deg,rgba(7,5,3,.74) 0%,rgba(7,5,3,.14) 62%,transparent 100%)}
+.interlude-shade{background:linear-gradient(180deg,rgba(7,5,3,.3),rgba(7,5,3,.02) 42%,rgba(7,5,3,.86) 96%),linear-gradient(90deg,rgba(7,5,3,.45),transparent 60%)}
+
+/* faixas escuras mantêm o texto claro */
+.hero,.reading,#metodo,.acquire,.cart-drawer{color:var(--paper)}
+
+/* ---- blocos claros: estantes, acervo, perguntas ---- */
+#estantes .sec-head p,#acervo .sec-head p,#faq .sec-head p{color:#6b5a39}
+#estantes .kicker,#acervo .kicker,#faq .kicker{color:#8a3a2c}
+#estantes .sec-head .rule,#acervo .sec-head .rule,#faq .sec-head .rule{background:var(--oxblood)}
+#acervo .sec-head p strong{color:#241b0e !important}
+
+.shelf{background:linear-gradient(180deg,#fffaf0,#f6edd7);border-color:#d9c89e;color:#241b0e;box-shadow:0 10px 26px rgba(84,64,20,.1)}
+.shelf p{color:#6b5a39}
+.shelf .ano small{color:#8a6a25}
+.shelf .meta{color:#8a6a25}
+.shelf .go{color:#8a3a2c}
+.shelf:hover{border-color:var(--brass);box-shadow:0 20px 40px rgba(84,64,20,.18)}
+.shelf:hover .ano{color:#8a3a2c}
+
+.cat-search{background:#fffaf0;border-color:#d9c89e}
+.cat-search span{color:#8a6a25 !important}
+.cat-search input{color:#241b0e}
+.cat-search input::placeholder{color:#9a865e}
+.chip{background:#fffaf0;border-color:#d9c89e;color:#4c3e22}
+.chip:hover{border-color:#8a6a25;color:#241b0e}
+.chip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#1a1408}
+.cat-count{color:#7d6c47}
+
+.full-banner{background:linear-gradient(120deg,rgba(201,163,92,.22),transparent 60%),#fffaf0}
+.full-banner h3{color:#241b0e}
+.full-banner p{color:#6b5a39}
+.full-banner .fb-price b{color:#241b0e}
+.full-banner .fb-price span{color:#7d6c47}
+
+.deck{background:#fffaf0;border-color:#dccda6;box-shadow:0 10px 26px rgba(84,64,20,.08)}
+.deck:hover{border-color:var(--brass);box-shadow:0 26px 52px rgba(84,64,20,.22)}
+.deck-body h3{color:#241b0e}
+.deck-body>p{color:#6b5a39}
+.deck .ficha{border-top-color:#d9c89e}
+.deck .ficha dt{color:#8a7a52}
+.deck .ficha dd{color:#463820}
+.deck-inc{color:#8a7a52}
+.empty{border-color:#c9b98d;color:#6b5a39}
+.empty b{color:#241b0e}
+
+details.faq{background:#fffaf0;border-color:#dccda6}
+details.faq summary{color:#241b0e}
+details.faq .a{color:#5d4f30}
+
+/* ficha em pergaminho um tom mais fundo, para separar do acervo */
+.ficha-section{background:#eadfc2}
+
+/* rodapé segue escuro, fechando o contraste */
+footer.site{background:#100c07;color:var(--paper)}
+footer.site .brand{color:var(--paper)}
+footer.site .brand small{color:var(--muted)}
+/* ============================================================
+   SOBRIEDADE — o nível se mostra por contenção:
+   menos brilho, mais respiro, tipografia e texto no comando
+   ============================================================ */
+:root{--brass:#b28c4e;--brass-bright:#d3b878}
+body::after{opacity:.04}
+section{padding:104px 0}
+@media (max-width:760px){ section{padding:64px 0} }
+.marquee-track{animation-duration:58s}
+.hero-bg img{animation-duration:46s}
+.interlude .px img{animation-duration:48s}
+.buy-card.featured::after{display:none}
+.best-badge{background:var(--bg-2);border:1px solid var(--brass);color:var(--brass-bright)}
+
+/* hero: véu localizado atrás do bloco de texto, dissolvendo para a
+   pintura livre à direita; "profunda" em pergaminho, dourado só no fio */
+.hero-content{position:relative;z-index:1}
+.hero-content::before{
+  content:"";position:absolute;inset:-30px -40px -26px;z-index:-1;border-radius:6px;
+  background:linear-gradient(98deg,rgba(7,5,3,.85) 0%,rgba(7,5,3,.68) 55%,rgba(7,5,3,0) 100%);
+}
+.hero h1 em{
+  background:none;-webkit-background-clip:initial;background-clip:initial;
+  -webkit-text-fill-color:#f5edd8;color:#f5edd8;
+  box-shadow:inset 0 -0.13em 0 rgba(178,140,78,.55);
+}
+@media (max-width:760px){ .hero-content::before{inset:-18px -14px -16px} }
+
+/* cabeçalho: CTA curto, de uma linha só, também no celular */
+.nav-cta{white-space:nowrap;flex-shrink:0}
+@media (max-width:760px){
+  .nav{gap:14px}
+  .brand .mark{width:44px;height:44px}
+  .brand b{font-size:1.2rem}
+  .nav-cta{font-size:.82rem;padding:9px 13px;min-height:42px}
+}
+@media (max-width:400px){
+  .brand .mark{width:38px;height:38px}
+  .brand b{font-size:1.05rem}
+  .nav-cta{font-size:.75rem;padding:8px 10px}
+}
+
+/* carrinho vazio: pílula discreta, sem cobrir o texto da página */
+.cart-fab.is-empty{min-height:46px;padding:9px 15px;font-size:.86rem;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.cart-fab.is-empty #cartFabTotal{display:none}
+
+/* mobile: ação visível na primeira tela e respiro no fim do hero,
+   para o botão do carrinho nunca pousar sobre a linha de crédito */
+@media (max-width:760px){
+  .hero-inner{padding-bottom:110px}
+  .hero-content{display:flex;flex-direction:column}
+  .hero-content .kicker{order:1}
+  .hero-content h1{order:2}
+  .hero-content .lede{order:3}
+  .hero-content .hero-cta{order:4}
+  .hero-content .hero-search{order:5;margin-top:6px}
+  .hero-content .hero-byline{order:6;margin:24px 0 0}
+  .hero-content .hero-stats{order:7}
+  .hero-content .hero-credit{order:8}
+  .hero .lede{font-size:1.03rem}
+}
+
+/* faixa de interior bloqueado dentro dos cartões claros do catálogo */
+#acervo .locked-strip{background:#f1e7cd;border-color:#d9c89e}
+#acervo .locked-strip .blurred{color:#6b5a39}
+#acervo .locked-veil{background:rgba(247,240,223,.55);color:#8a3a2c}
+#acervo .lock-ico{border-color:#8a6a25}
+
+/* ============================================================
+   SISTEMA HERMES — marca de impressor, fluidez de hoje
+   Paleta da prancha: tinta #12100E, marfim quente #F4EFE6,
+   oxblood profundo #5C1A1F e dourado antigo #B9975B somente
+   em fio. Forma clássica; rolagem, revelação, parallax,
+   Ken Burns e gaveta do carrinho seguem contemporâneos.
+   ============================================================ */
+:root{
+  --brass:#b9975b;--brass-bright:#c9ae74;
+  --oxblood:#5c1a1f;
+  --bg:#12100e;--bg-2:#161310;--panel:#1a1712;--panel-2:#211d16;
+  --line:#332c20;--line-soft:#292219;
+}
+html{scroll-padding-top:88px}
+body{background:#f4efe6}
+::selection{background:var(--oxblood);color:#f4efe6}
+:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
+
+/* marca nova: oval de colofão, tinta sobre marfim */
+.brand .mark{
+  width:42px;height:54px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  box-shadow:0 0 0 1px rgba(18,16,14,.8);
+}
+.di-mark{
+  width:54px;height:70px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  box-shadow:0 0 0 1px rgba(244,239,230,.45);
+}
+header.site{border-bottom:1px solid #b9975b}
+
+/* capítulos: número em fio, régua fina com losango */
+.cap-num{color:var(--oxblood);font-weight:600}
+.cap-num::after{content:"—";margin:0 10px;color:#b9975b;font-weight:400}
+.acquire .cap-num{color:var(--brass-bright)}
+.sec-head .rule{width:84px;height:1px;background:#b9975b;position:relative}
+.sec-head .rule::after{
+  content:"";position:absolute;left:38px;top:-3px;width:7px;height:7px;
+  background:var(--oxblood);transform:rotate(45deg);
+}
+.acquire .sec-head .rule::after{background:var(--brass-bright)}
+.ficha-section .kicker{color:var(--oxblood)}
+
+/* botões: tinta cheia, dourado só na linha */
+.btn-brass{background:#12100e;color:#f4efe6;border-color:rgba(185,151,91,.75)}
+.btn-brass:hover{background:var(--oxblood);color:#f4efe6;border-color:var(--oxblood)}
+.chip[aria-pressed="true"]{background:#12100e;border-color:#12100e;color:#f4efe6}
+.cart-fab{background:#12100e;color:#f4efe6;border:1px solid rgba(185,151,91,.75);box-shadow:0 14px 34px rgba(18,16,14,.4)}
+.cart-fab:hover{background:var(--oxblood)}
+.cart-fab .cart-count{background:var(--oxblood);color:#f4efe6}
+.status.ok{background:#12100e;color:#f4efe6}
+.add-cart.added{background:var(--oxblood);border-color:var(--oxblood);color:#f4efe6}
+.best-badge{background:#12100e;border-color:#b9975b;color:var(--brass-bright)}
+
+/* letreiro no oxblood profundo da prancha */
+.marquee{background:var(--oxblood);border-top-color:#3f1114;border-bottom-color:#3f1114}
+
+/* ---------- hero dividido: texto em marfim, pintura inteira ---------- */
+.hero{
+  background:#f4efe6;color:#12100e;min-height:0;display:block;
+  padding:72px 0 64px;overflow:hidden;
+}
+.hero-split{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero-content::before{display:none}
+.hero-marca{width:74px;height:96px;object-fit:cover;border-radius:50%;margin-bottom:24px}
+.hero .kicker{color:var(--oxblood)}
+.hero h1{color:#12100e;text-shadow:none;font-size:clamp(2.7rem,5.6vw,4.5rem)}
+.hero h1 em{
+  background:none;-webkit-background-clip:initial;background-clip:initial;
+  -webkit-text-fill-color:var(--oxblood);color:var(--oxblood);
+  box-shadow:inset 0 -.12em 0 rgba(185,151,91,.55);
+}
+.hero .lede{color:#3d362a;text-shadow:none}
+.hero .lede strong{color:#12100e}
+.hero .lede .preco-destaque{color:var(--oxblood)}
+.hero-byline{color:#5a5142;text-shadow:none}
+.hero-byline::before{background:var(--oxblood)}
+.hero-byline b{color:var(--oxblood)}
+.hero-search{background:#fffdf7;border-color:#cfc4a6;box-shadow:0 10px 28px rgba(84,64,20,.1)}
+.hero-search input{color:#12100e}
+.hero-search input::placeholder{color:#9a8a68}
+.hero-search button{background:#12100e;color:#f4efe6;border-left-color:#12100e}
+.hero-search button:hover{background:var(--oxblood)}
+.hero-search:focus-within{border-color:var(--oxblood)}
+.hero-cta .btn-ghost{color:#12100e;border-color:rgba(18,16,14,.55)}
+.hero-cta .btn-ghost:hover{border-color:var(--oxblood);color:var(--oxblood)}
+.hero-stats{border-top:1px solid #b9975b;max-width:none}
+.hero-stats b{color:#12100e;text-shadow:none}
+.hero-stats span{color:#6b6252}
+.hero-art{margin:0}
+.hero-art-frame{
+  position:relative;height:560px;overflow:hidden;background:#fffdf7;
+  border:1px solid #d8cfb8;padding:0;box-shadow:0 24px 54px rgba(43,32,10,.22);
+}
+.hero-art-frame .px{position:absolute;inset:-7% 0;will-change:transform}
+.hero-art-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 28%;
+  filter:saturate(1.16) contrast(1.05);
+  animation:kenburns 44s ease-in-out infinite alternate;
+}
+.hero-art figcaption{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:13px 2px 0;border-bottom:1px solid #b9975b;padding-bottom:12px;
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;
+  text-transform:uppercase;color:#6b6252;line-height:1.6;
+}
+.hero-art figcaption span:first-child{color:#12100e;font-weight:600}
+@media (max-width:1020px){
+  .hero-split{grid-template-columns:1fr;gap:40px}
+  .hero-art-frame{height:380px}
+}
+@media (max-width:760px){
+  .hero{padding:50px 0 52px}
+  .hero-marca{width:58px;height:75px;margin-bottom:18px}
+  .hero-art-frame{height:300px}
+  .hero-inner{padding:0 20px}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-art-frame img{animation:none}
+}
+
+/* rodapé em tinta, fechando o sistema */
+footer.site{background:#12100e}
+
+/* Capítulo 04 sobre marfim: o cabeçalho da seção vai em tinta,
+   como nos demais capítulos claros; os painéis internos seguem
+   escuros, com o texto claro que já têm */
+#metodo .sec-head h2{color:#12100e}
+#metodo .sec-head p{color:#5d4f30}
+#metodo .kicker{color:var(--oxblood)}
+
+/* nota da edição no hero, no lugar da faixa de métricas:
+   fio fino com losango e texto corrido, como um colofão */
+.hero-nota{margin-top:42px;border-top:1px solid #b9975b;padding-top:18px;position:relative;max-width:600px}
+.hero-nota::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;background:var(--oxblood);transform:rotate(45deg)}
+.hero-nota-label{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oxblood);margin:0 0 10px}
+.hero-nota-text{font-family:"Playfair Display",Georgia,serif;font-size:1.07rem;line-height:1.65;color:#3d362a;margin:0}
+.hero-nota-text b{color:#12100e;font-weight:700}
+@media (max-width:760px){ .hero-content .hero-nota{order:7} }
+
+/* ============================================================
+   COMPRA — o vídeo do gabinete oitocentista como fundo da
+   seção do pedido. Atmosfera apenas: sem controles, sem
+   player, atrás de um véu escuro que garante leitura perfeita
+   de textos, preços e botões. Em movimento reduzido, o pôster
+   entra como fundo estático.
+   ============================================================ */
+.acquire{position:relative;overflow:hidden;background:#12100e;isolation:isolate}
+.acquire-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.acquire-bg video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  filter:saturate(1.02) sepia(.12) contrast(1.02) brightness(.92);
+}
+.acquire-veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(18,16,14,.93) 0%,rgba(18,16,14,.86) 34%,rgba(18,16,14,.88) 68%,rgba(18,16,14,.95) 100%),
+  radial-gradient(900px 520px at 18% 8%, rgba(185,151,91,.10), transparent 60%)}
+.acquire>.wrap{position:relative;z-index:1}
+.acquire .sec-head h2{color:#f4efe6}
+.acquire .sec-head p{color:#cfc6ad}
+.acquire .sec-head p strong{color:#f4efe6}
+.acquire .how{background:rgba(22,19,16,.92)}
+.acquire .about-band{background:rgba(22,19,16,.94)}
+@media (prefers-reduced-motion: reduce){
+  .acquire-bg video{display:none}
+  .acquire-bg{background:url("assets/fundo-compra.jpg") center 42%/cover no-repeat}
+}
+
+/* ============================================================
+   PAPEL DE VERDADE — o fundo claro deixa de ser branco liso:
+   pergaminho quente e profundo, grão tátil, fibras, manchamento
+   orgânico de folha antiga e vinheta suave nas bordas.
+   O texto segue em tinta cheia sobre o papel: contraste intacto.
+   ============================================================ */
+:root{
+  --paper-warm:#e8dbbc;
+  --paper-mid:#e2d1a7;
+  --paper-card:#f6ecd2;
+  --paper-edge:#cbb586;
+  --slide-paper:#f4e9cd;
+}
+
+/* fundo geral: marfim envelhecido, não branco — com manchas
+   orgânicas grandes que rolam junto com a página */
+body{
+  background-color:var(--paper-warm);
+  color:#241b0e;
+  background-image:
+    radial-gradient(1050px 520px at 88% -4%, rgba(185,151,91,.22), transparent 62%),
+    radial-gradient(760px 460px at -8% 26%, rgba(156,110,40,.13), transparent 58%),
+    radial-gradient(900px 600px at 108% 58%, rgba(92,26,31,.055), transparent 60%),
+    radial-gradient(680px 420px at 6% 82%, rgba(156,110,40,.11), transparent 60%),
+    linear-gradient(180deg,#eee1c2 0%,#e8dbbc 34%,#e4d4ae 68%,#e9dcbd 100%);
+}
+
+/* grão tátil sobre tudo: sobe de véu invisível para textura
+   que se sente — papel, não tela */
+body::after{opacity:.13}
+
+/* fibras + vinheta de folha antiga, fixas como a folha na mesa */
+body::before{
+  content:"";position:fixed;inset:0;z-index:119;pointer-events:none;
+  background:
+    radial-gradient(620px 300px at 14% 16%, rgba(166,126,52,.075), transparent 70%),
+    radial-gradient(720px 380px at 86% 64%, rgba(140,96,30,.07), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 42%, transparent 56%, rgba(74,54,16,.17) 100%),
+    repeating-linear-gradient(0deg, rgba(110,85,35,.028) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(110,85,35,.022) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(63deg, rgba(120,92,38,.016) 0 1px, transparent 1px 7px);
+}
+
+/* cabeçalho em papel, não em vidro branco */
+header.site{background:rgba(236,224,192,.94);border-bottom:1px solid #b9975b}
+header.site .brand small{color:#6f5c36}
+
+/* blocos claros alternados: cada um é uma folha, com seu
+   próprio manchamento — nunca um branco chapado contínuo */
+.hero{
+  background-color:#ece0c0;
+  background-image:
+    radial-gradient(820px 420px at 96% 0%, rgba(185,151,91,.20), transparent 60%),
+    radial-gradient(560px 380px at -6% 88%, rgba(156,110,40,.12), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(110,85,35,.02) 0 1px, transparent 1px 5px);
+}
+#estantes{
+  background-color:var(--paper-warm);
+  background-image:
+    radial-gradient(700px 380px at 4% 8%, rgba(185,151,91,.14), transparent 62%),
+    radial-gradient(640px 400px at 100% 92%, rgba(140,96,30,.10), transparent 62%);
+}
+#acervo{
+  background-color:#e3d2ab;
+  background-image:
+    radial-gradient(760px 420px at 100% 4%, rgba(156,110,40,.13), transparent 60%),
+    radial-gradient(600px 380px at 0% 96%, rgba(92,26,31,.05), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(110,85,35,.018) 0 1px, transparent 1px 6px);
+}
+#metodo{
+  background-color:var(--paper-warm);
+  background-image:
+    radial-gradient(700px 400px at 0% 0%, rgba(185,151,91,.13), transparent 60%),
+    radial-gradient(560px 360px at 104% 100%, rgba(156,110,40,.11), transparent 62%);
+}
+#faq{
+  background-color:#ece0c0;
+  background-image:
+    radial-gradient(640px 360px at 100% 10%, rgba(185,151,91,.14), transparent 62%),
+    radial-gradient(520px 340px at -4% 90%, rgba(140,96,30,.10), transparent 62%);
+}
+
+/* ficha: o bloco claro mais fundo, folha destacada do maço */
+.ficha-section{
+  background-color:#dcc99e;
+  background-image:
+    radial-gradient(760px 420px at 100% 0%, rgba(156,110,40,.16), transparent 60%),
+    radial-gradient(620px 400px at 0% 100%, rgba(92,26,31,.06), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(110,85,35,.022) 0 1px, transparent 1px 5px);
+  box-shadow:inset 0 1px 0 rgba(92,70,20,.25), inset 0 -1px 0 rgba(92,70,20,.25);
+}
+
+/* cartões sobre o papel: papel-cartão mais claro que a folha,
+   com fibra própria, borda de cartão e sombra de objeto pousado */
+.shelf,.deck,details.faq,.full-banner,.slide-card{
+  background-color:var(--paper-card);
+  background-image:
+    radial-gradient(340px 180px at 88% -10%, rgba(185,151,91,.16), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(110,85,35,.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(110,85,35,.02) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg,#faf2dc,#f1e3c0);
+  border-color:var(--paper-edge);
+}
+.shelf{box-shadow:0 1px 0 rgba(255,252,240,.7) inset,0 12px 28px rgba(84,64,20,.16)}
+.deck{box-shadow:0 1px 0 rgba(255,252,240,.7) inset,0 12px 28px rgba(84,64,20,.14)}
+.deck:hover,.shelf:hover{box-shadow:0 1px 0 rgba(255,252,240,.7) inset,0 26px 52px rgba(84,64,20,.28)}
+.full-banner{background-color:var(--paper-card)}
+.cat-search,.chip,.hero-search{
+  background-color:#faf2dc;
+  background-image:linear-gradient(180deg,#fbf4e0,#f4e9cb);
+  border-color:var(--paper-edge);
+}
+#acervo .locked-strip{background:#eee0ba;border-color:#c9b586}
+
+/* a ficha catalográfica como cartão de papel de verdade:
+   cartão pautado, grão próprio sobre a superfície, borda
+   envelhecida e sombra de cartão pousado na folha */
+.libcard{
+  background-color:#f3e6c3;
+  background-image:
+    radial-gradient(420px 200px at 92% -6%, rgba(166,126,52,.14), transparent 65%),
+    radial-gradient(300px 200px at 0% 108%, rgba(140,96,30,.10), transparent 65%),
+    repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,95,40,.16) 33px 34px);
+  border:1px solid #bfa873;
+  box-shadow:
+    0 1px 0 rgba(255,252,240,.75) inset,
+    0 2px 6px rgba(60,42,8,.18),
+    0 26px 54px rgba(60,42,8,.38);
+}
+.libcard::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+.ficha-section .ficha-photo img{border-color:#b49b5e}
+
+/* slides de amostra também em papel-cartão, não em branco digital */
+.slide-body,.slide-foot{background-color:transparent}
+.slide-card .slide-foot{background:#eee1ba;border-top-color:#d5c28f}
+
+/* ============================================================
+   COURO NO VERMELHO — todo o oxblood vira couro de encadernação
+   antiga: grão fino de couro curtido, brilho fosco de lombada,
+   variação orgânica profunda e filete dourado fino, como a
+   capa de um volume encadernado. Nada de couro brilhante de
+   loja: fosco, gasto de leve, com a cor assentada no grão.
+   O texto sobre o vermelho segue em marfim cheio, legível.
+   ============================================================ */
+:root{
+  --leather:#5c1a1f;
+  --leather-hi:#6f262c;
+  --leather-lo:#421116;
+  --leather-deep:#331014;
+}
+
+/* --- a faixa do letreiro: a grande superfície de couro --- */
+.marquee{
+  position:relative;
+  background-color:var(--leather);
+  background-image:
+    radial-gradient(560px 90px at 12% 0%, rgba(140,62,58,.34), transparent 62%),
+    radial-gradient(720px 110px at 58% 110%, rgba(30,6,8,.38), transparent 64%),
+    radial-gradient(420px 80px at 88% 8%, rgba(122,48,46,.26), transparent 60%),
+    radial-gradient(300px 70px at 34% 90%, rgba(150,74,62,.14), transparent 62%),
+    linear-gradient(180deg,#662228 0%,#5c1a1f 42%,#4e151b 78%,#431218 100%);
+  border-top:1px solid #2c0b0e;
+  border-bottom:1px solid #2c0b0e;
+  box-shadow:
+    inset 0 1px 0 rgba(227,192,124,.28),
+    inset 0 -1px 0 rgba(227,192,124,.22),
+    inset 0 10px 18px rgba(20,4,6,.34),
+    inset 0 -10px 18px rgba(20,4,6,.34);
+}
+/* grão de couro curtido sobre a faixa inteira */
+.marquee::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.26;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23l)' opacity='0.62'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+/* filete dourado duplo, recuado das bordas como nas lombadas */
+.marquee::after{
+  content:"";position:absolute;inset:5px 0;z-index:0;pointer-events:none;
+  border-top:1px solid rgba(201,174,116,.52);
+  border-bottom:1px solid rgba(201,174,116,.52);
+  box-shadow:0 1px 0 rgba(20,4,6,.35), inset 0 1px 0 rgba(20,4,6,.3);
+}
+.marquee-track{position:relative;z-index:1}
+.marquee span{color:#f8efdb;text-shadow:0 1px 3px rgba(20,4,6,.55),0 0 14px rgba(20,4,6,.3)}
+.marquee i{color:var(--brass-bright);text-shadow:0 1px 3px rgba(20,4,6,.55)}
+
+/* --- lombada da ficha catalográfica: couro na vertical --- */
+.libcard::before{
+  width:7px;
+  background-color:var(--leather);
+  background-image:
+    radial-gradient(30px 150px at 50% 12%, rgba(140,62,58,.4), transparent 70%),
+    radial-gradient(26px 190px at 50% 88%, rgba(30,6,8,.42), transparent 70%),
+    linear-gradient(90deg,#4a1218 0%,#662228 46%,#5c1a1f 72%,#3c0f14 100%);
+  box-shadow:
+    inset -1px 0 0 rgba(201,174,116,.6),
+    inset 1px 0 0 rgba(20,4,6,.4),
+    1px 0 4px rgba(60,42,8,.22);
+}
+
+/* --- marcadores e miudezas em vermelho: couro em miniatura ---
+   losangos dos capítulos e da nota da edição ganham a mesma
+   profundidade, do tom alto ao tom fundo do couro */
+.sec-head .rule::after,.hero-nota::before{
+  background-color:var(--leather);
+  background-image:linear-gradient(135deg,var(--leather-hi),var(--leather) 55%,var(--leather-deep));
+  box-shadow:inset 0 1px 1px rgba(227,192,124,.35),0 1px 2px rgba(60,42,8,.3);
+}
+.slide-body blockquote{border-left:3px solid var(--leather)}
+
+/* --- fundos vermelhos pequenos: selo do carrinho, estado
+   adicionado e hovers — o mesmo couro, em escala de detalhe --- */
+.cart-fab .cart-count,
+.add-cart.added{
+  background-color:var(--leather);
+  background-image:
+    radial-gradient(60px 26px at 22% 0%, rgba(140,62,58,.38), transparent 68%),
+    linear-gradient(180deg,var(--leather-hi),var(--leather) 58%,var(--leather-lo));
+  box-shadow:inset 0 1px 0 rgba(227,192,124,.3),inset 0 -1px 0 rgba(20,4,6,.35);
+  border-color:var(--leather-lo);
+}
+.btn-brass:hover,.cart-fab:hover,.hero-search button:hover{
+  background-color:var(--leather);
+  background-image:
+    radial-gradient(340px 90px at 16% 0%, rgba(140,62,58,.32), transparent 64%),
+    radial-gradient(300px 90px at 88% 110%, rgba(30,6,8,.32), transparent 64%),
+    linear-gradient(180deg,var(--leather-hi),var(--leather) 55%,var(--leather-lo));
+  border-color:var(--leather-lo);
+  box-shadow:inset 0 1px 0 rgba(227,192,124,.28),inset 0 -8px 14px rgba(20,4,6,.28);
+}
+
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Hermes — Biblioteca de Slides de História">
+      <img class="mark" src="assets/marca-hermes.webp" alt="Marca de impressor da Hermes: letra H com asa em gravura preta sobre marfim, dentro de oval de colofão" width="714" height="925" />
+      <span><b>HERMES</b><small>Biblioteca de Slides de História</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#estantes">Estantes</a>
+      <a href="#acervo">Acervo</a>
+      <a href="#metodo">Método &amp; BNCC</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <a class="btn btn-brass btn-sm nav-cta" href="#comprar" style="margin-left:auto">Acesso completo · R$ 150</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-split">
+      <div class="hero-content">
+        <img class="hero-marca" src="assets/marca-hermes.webp" alt="Marca de impressor da Hermes: letra H com asa em gravura preta sobre marfim, dentro de oval de colofão" width="714" height="925" />
+        <p class="kicker">Acervo digital · História · Anos finais do Ensino Fundamental</p>
+        <h1>Uma biblioteca de História <em>profunda</em>, pronta para projetar.</h1>
+        <p class="lede">Cada deck do <strong>Acervo Hermes</strong> é construído como se constrói um bom livro de História: parte da <strong>bibliografia</strong>, atravessa os <strong>documentos de época</strong> e só então vira narrativa — personagens, datas, mapas conferidos e a matriz da BNCC amarrando o conjunto. Não é resumo de apostila: é aula com lastro.</p>
+        <p class="lede" style="font-size:1rem;margin-top:-14px"><strong class="preco-destaque">Deck avulso: R$ 10</strong> · <strong class="preco-destaque">Acesso completo a tudo: R$ 150</strong>, num link só do Drive.</p>
+        <p class="hero-byline">Pesquisa, texto e desenho instrucional da <b>Biblioteca Hermes</b> — professor de História e designer instrucional</p>
+        <form class="hero-search" id="heroSearch" role="search" aria-label="Consultar o acervo">
+          <input type="search" id="heroSearchInput" placeholder="Consulte o acervo: ex. Cruzadas, Mesopotâmia, Revolução…" aria-label="Buscar no acervo" />
+          <button type="submit">Consultar</button>
+        </form>
+        <div class="hero-cta" style="margin-top:18px">
+          <a class="btn btn-brass" href="#comprar">Quero o acesso completo · R$ 150</a>
+          <a class="btn btn-ghost" href="#acervo">Montar meu carrinho</a>
+        </div>
+        <div class="hero-nota">
+          <p class="hero-nota-label">Nota da edição</p>
+          <p class="hero-nota-text">Cada volume reúne cerca de <b>vinte slides</b> e as notas do professor que os acompanham, slide a slide. O acervo cobre os <b>quatro anos finais do Ensino Fundamental</b>, do 6º ao 9º, e nenhum deck entra na estante sem <b>documentos de época</b> citados na fonte e sem a sua <b>matriz de correspondência com a BNCC</b>.</p>
+        </div>
+      </div>
+      <figure class="hero-art reveal">
+        <div class="hero-art-frame"><div class="px" data-px><img src="assets/hero-delacroix.jpg" alt="Cavaleiros cruzados diante das muralhas, pintura de Charles-Philippe Larivière, século XIX" /></div></div>
+        <figcaption><span>Cavaleiros cruzados diante das muralhas</span><span>Charles-Philippe Larivière · século XIX · óleo sobre tela · domínio público</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>BNCC <i>✦</i></span><span>Historiografia <i>✦</i></span><span>Fontes primárias <i>✦</i></span><span>Mapas conferidos <i>✦</i></span><span>Narrativa <i>✦</i></span><span>Documentos de época <i>✦</i></span><span>Desenho instrucional <i>✦</i></span><span>Leitura de fontes <i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- ESTANTES -->
+  <section id="estantes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span class="cap-num">Capítulo 01</span>Organização do acervo</p>
+        <div class="rule"></div>
+        <h2>Estantes por ano</h2>
+        <p>Como numa biblioteca de verdade: cada ano tem sua estante, cada estante tem suas prateleiras de módulos. Toque numa estante para filtrar o catálogo.</p>
+      </div>
+      <div class="shelves">
+        <button class="shelf" data-year="6" type="button">
+          <div class="ano">6º <small>ano</small></div>
+          <h3>Origens e mundo antigo</h3>
+          <p>Tempo e fontes históricas, Mesopotâmia, Egito, Grécia e Roma: o alicerce de tudo o que vem depois.</p>
+          <span class="meta">Decks a R$ 10 · fichas abertas no catálogo</span>
+          <span class="go">Consultar estante →</span>
+        </button>
+        <button class="shelf" data-year="7" type="button">
+          <div class="ano">7º <small>ano</small></div>
+          <h3>Idade Média e mundo moderno</h3>
+          <p>Feudalismo, Cruzadas, manuscritos, Renascimento e a conexão entre Europa, África e América.</p>
+          <span class="meta">Deck em destaque: As Cruzadas · R$ 10</span>
+          <span class="go">Consultar estante →</span>
+        </button>
+        <button class="shelf" data-year="8" type="button">
+          <div class="ano">8º <small>ano</small></div>
+          <h3>Revoluções e século XIX</h3>
+          <p>Iluminismo, Revolução Francesa, independências nas Américas e o Brasil do século XIX.</p>
+          <span class="meta">Decks a R$ 10 · fichas abertas no catálogo</span>
+          <span class="go">Consultar estante →</span>
+        </button>
+        <button class="shelf" data-year="9" type="button">
+          <div class="ano">9º <small>ano</small></div>
+          <h3>Século XX e mundo contemporâneo</h3>
+          <p>República, guerras mundiais, Guerra Fria e os dilemas do presente, com documentos de época.</p>
+          <span class="meta">Decks a R$ 10 · fichas abertas no catálogo</span>
+          <span class="go">Consultar estante →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERLÚDIO · DELACROIX -->
+  <div class="interlude">
+    <div class="px" data-px><img src="assets/interludio-delacroix.jpg" alt="Eugène Delacroix, A Liberdade guiando o povo, 1830: a Liberdade com a bandeira tricolor sobre a barricada, cercada por combatentes" loading="lazy" /></div>
+    <div class="interlude-shade" aria-hidden="true"></div>
+    <figure class="interlude-inner reveal">
+      <blockquote>História não se ensina com resumo. Ensina-se com imagem, documento e narrativa.</blockquote>
+      <figcaption>Eugène Delacroix · <i>A Liberdade guiando o povo</i>, 1830 · Museu do Louvre · domínio público</figcaption>
+    </figure>
+  </div>
+
+  <!-- ACERVO -->
+  <section id="acervo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span class="cap-num">Capítulo 02</span>Catálogo geral</p>
+        <div class="rule"></div>
+        <h2>O acervo</h2>
+        <p>Busque por tema, filtre pela estante do ano e confira a ficha catalográfica de cada deck. Adicione os que quiser ao carrinho por <strong style="color:var(--paper)">R$ 10 cada</strong> — a ficha de cada volume está aberta, para decidir com o texto na frente.</p>
+      </div>
+
+      <div class="cat-tools">
+        <label class="cat-search">
+          <span aria-hidden="true" style="color:var(--brass)">⌕</span>
+          <input type="search" id="catSearch" placeholder="Buscar por tema, personagem, fonte…" aria-label="Buscar no acervo" />
+        </label>
+        <div class="chips" role="group" aria-label="Filtrar por ano">
+          <button class="chip" type="button" data-filter-year="all" aria-pressed="true">Todos os anos</button>
+          <button class="chip" type="button" data-filter-year="6" aria-pressed="false">6º ano</button>
+          <button class="chip" type="button" data-filter-year="7" aria-pressed="false">7º ano</button>
+          <button class="chip" type="button" data-filter-year="8" aria-pressed="false">8º ano</button>
+          <button class="chip" type="button" data-filter-year="9" aria-pressed="false">9º ano</button>
+        </div>
+      </div>
+      <p class="cat-count" id="catCount" role="status"></p>
+
+      <div class="decks" id="decks">
+
+        <article class="deck reveal" data-year="7" data-search="cruzadas idade media jerusalem saladino ricardo urbano ii fe guerra santa oriente estados latinos">
+          <div class="deck-cover">
+            <img src="assets/hero-delacroix.jpg" alt="Cavaleiros cruzados diante de muralhas, pintura de Larivière" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.7º.03</span>
+          </div>
+          <div class="deck-body">
+            <h3>As Cruzadas em Profundidade</h3>
+            <p>De Clermont a Jaffa: dois séculos de guerra, fé, comércio e encontro violento entre mundos, contados por crônicas dos dois lados.</p>
+            <div class="locked-strip" aria-label="Prévia do interior do deck, bloqueada">
+              <div class="blurred">Em 27 de novembro de 1095, Urbano II encerra o Concílio de Clermont e a resposta da multidão ecoa pelas crônicas: “Deus vult!”…</div>
+              <div class="locked-veil"><span class="lock-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Interior no acervo</div>
+            </div>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
+              <div><dt>BNCC</dt><dd>Idade Média: intercâmbios e conflitos no Mediterrâneo; análise de fontes e de interpretações historiográficas</dd></div>
+              <div><dt>Fontes</dt><dd>Fulcher de Chartres; Ana Comnena, <i>A Alexíada</i>; Ibn al-Athir; Tratado de Jaffa (1192)</dd></div>
+              <div><dt>Mapas</dt><dd>Rota da Primeira Cruzada; Estados Latinos do Oriente</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="As Cruzadas em Profundidade (7º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="6" data-search="mesopotamia entre rios sumeria escrita cuneiforme cidades tigre eufrates zigurate primeiras civilizacoes">
+          <div class="deck-cover">
+            <img src="assets/deck-mesopotamia.jpg" alt="Reconstrução de cidade mesopotâmica com zigurate entre dois rios, escribas em primeiro plano" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.6º.01</span>
+          </div>
+          <div class="deck-body">
+            <h3>Entre Rios: Mesopotâmia</h3>
+            <p>Entre o Tigre e o Eufrates surgem a cidade, a escrita, a lei escrita e o Estado. O deck segue o fio da água até a tábua de argila.</p>
+            <div class="locked-strip" aria-label="Prévia do interior do deck, bloqueada">
+              <div class="blurred">Antes do alfabeto, houve a escrita cuneiforme: cunhas pressionadas na argila mole por escribas da Suméria, por volta de 3.300 a.C.…</div>
+              <div class="locked-veil"><span class="lock-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Interior no acervo</div>
+            </div>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
+              <div><dt>BNCC</dt><dd>EF06HI02 — gênese do saber histórico e significado das fontes; formas de registro em sociedades antigas</dd></div>
+              <div><dt>Fontes</dt><dd>Tábuas cuneiformes de contabilidade; Código de Hamurabi (trechos); Epopeia de Gilgámesh</dd></div>
+              <div><dt>Mapas</dt><dd>Crescente Fértil; cidades-Estado sumérias; Babilônia</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Entre Rios: Mesopotâmia (6º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="6" data-search="egito antigo nilo farao piramides gize hieroglifos rio nilo civilizacao egipcia">
+          <div class="deck-cover">
+            <img src="assets/deck-egito.jpg" alt="Pirâmides de Gizé vistas além do rio Nilo, com palmeiras em primeiro plano" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.6º.02</span>
+          </div>
+          <div class="deck-body">
+            <h3>Egito Antigo: o Nilo e o poder</h3>
+            <p>Um rio que inunda em calendário, um faraó que se diz deus, uma escrita que dura 3 mil anos: como geografia vira poder.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
+              <div><dt>BNCC</dt><dd>EF06HI01 — tempo e periodização; sociedades antigas e suas formas de registro e poder</dd></div>
+              <div><dt>Fontes</dt><dd>Hino ao Nilo; inscrições de túmulos; Pedra de Roseta e a decifração de Champollion</dd></div>
+              <div><dt>Mapas</dt><dd>Vale do Nilo; Alto e Baixo Egito; Gizé e Tebas</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Egito Antigo: o Nilo e o poder (6º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="6" data-search="grecia antiga polis atenas democracia partenon mundo classico filosofia cidade estado">
+          <div class="deck-cover">
+            <img src="assets/deck-grecia.jpg" alt="Partenon sobre a Acrópole de Atenas sob céu claro" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.6º.04</span>
+          </div>
+          <div class="deck-body">
+            <h3>Grécia: a pólis e a política</h3>
+            <p>Atenas inventa uma palavra que usamos até hoje, democracia, e exclui dela a maioria. O deck não esconde a contradição: explora.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
+              <div><dt>BNCC</dt><dd>A invenção do mundo clássico e o contraponto com outras sociedades; cidadania ontem e hoje</dd></div>
+              <div><dt>Fontes</dt><dd>Tucídides, <i>Oração Fúnebre de Péricles</i>; cerâmica de figuras vermelhas; Constituição dos Atenienses</dd></div>
+              <div><dt>Mapas</dt><dd>Mundo grego e colônias; Atenas × Esparta; Guerras Médicas</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Grécia: a pólis e a política (6º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="7" data-search="feudalismo manuscritos idade media mosteiros escrita medieval senhores servos europa medieval">
+          <div class="deck-cover">
+            <img src="assets/deck-feudalismo.jpg" alt="Página de manuscrito medieval iluminado, Polychronicon de Ranulf Higden, com miniaturas e capitulares ornamentadas" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.7º.01</span>
+          </div>
+          <div class="deck-body">
+            <h3>O Mundo dos Manuscritos</h3>
+            <p>Feudalismo lido pelas mãos de quem copiava livros à luz de vela: mosteiros, pergaminho, iluminuras e o controle da palavra escrita.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
+              <div><dt>BNCC</dt><dd>Sociedade feudal: senhores, servos e Igreja; produção e circulação do saber na Idade Média</dd></div>
+              <div><dt>Fontes</dt><dd>Manuscritos iluminados; <i>Polychronicon</i> de Ranulf Higden; regras monásticas</dd></div>
+              <div><dt>Mapas</dt><dd>Europa feudal c. 1100; rotas de peregrinação</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="O Mundo dos Manuscritos (7º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="8" data-search="revolucao francesa bastilha 1789 iluminismo direitos do homem franca luis xvi queda da bastilha">
+          <div class="deck-cover">
+            <img src="assets/deck-revolucao-francesa.jpg" alt="Pintura da tomada da Bastilha em 14 de julho de 1789, com multidão armada diante da fortaleza" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.8º.02</span>
+          </div>
+          <div class="deck-body">
+            <h3>1789: A Queda da Bastilha</h3>
+            <p>Da crise do pão à Declaração dos Direitos do Homem: a Revolução Francesa dia a dia, com os documentos que a fizeram.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
+              <div><dt>BNCC</dt><dd>Iluminismo e revoluções burguesas; direitos, cidadania e seus limites no século XVIII</dd></div>
+              <div><dt>Fontes</dt><dd>Declaração dos Direitos do Homem e do Cidadão (1789); cadernos de queixas; imprensa revolucionária</dd></div>
+              <div><dt>Mapas</dt><dd>Paris revolucionária; a França e a Europa em guerra</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="1789: A Queda da Bastilha (8º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+      </div>
+      <div class="empty" id="catEmpty">
+        <b>Nenhum volume encontrado nesta prateleira</b>
+        Tente outro termo, como “cruzadas”, “escrita” ou “revolução”, ou limpe o filtro de ano.
+      </div>
+    </div>
+  </section>
+
+  <!-- FICHA EM DESTAQUE -->
+  <section class="ficha-section" id="ficha">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span class="cap-num">Capítulo 03</span>Transparência de acervo</p>
+        <div class="rule"></div>
+        <h2>Toda ficha, aberta</h2>
+        <p>Numa biblioteca séria, ninguém leva um livro sem ficha. Aqui é igual: a ficha catalográfica completa do deck em destaque, para você saber exatamente o que está adquirindo.</p>
+      </div>
+      <div class="ficha-grid">
+        <figure class="ficha-photo reveal" style="margin:0">
+          <img src="assets/deck-feudalismo.jpg" alt="Página de manuscrito medieval iluminado, o Polychronicon de Ranulf Higden, com miniaturas e capitulares ornamentadas" />
+          <figcaption>Figura 2 — Manuscrito iluminado (Polychronicon, século XIV). No acervo, imagem nunca é enfeite: entra citada, com fonte no próprio slide, em padrão ABNT.</figcaption>
+        </figure>
+        <div class="libcard reveal" role="article" aria-label="Ficha catalográfica do deck As Cruzadas em Profundidade">
+          <div class="lc-head"><b>Ficha catalográfica</b><span>Nº H.7º.03</span></div>
+          <h3>As Cruzadas em Profundidade</h3>
+          <p class="lc-sub">Fé, guerra e um mundo em movimento · 1095–1291</p>
+          <dl>
+            <div class="row"><dt>Autor</dt><dd>Biblioteca Hermes — professor de História e designer instrucional</dd></div>
+            <div class="row"><dt>Estante</dt><dd>7º ano · Ensino Fundamental, anos finais</dd></div>
+            <div class="row"><dt>Extensão</dt><dd>20 slides + notas do professor slide a slide</dd></div>
+            <div class="row"><dt>BNCC</dt><dd>Idade Média: intercâmbios culturais e conflitos entre cristãos e muçulmanos no Mediterrâneo; leitura crítica de fontes e confronto de interpretações historiográficas</dd></div>
+            <div class="row"><dt>Fontes primárias</dt><dd>
+              <ul>
+                <li>Fulcher de Chartres, <i>Historia Hierosolymitana</i></li>
+                <li>Ana Comnena, <i>A Alexíada</i> (o olhar bizantino)</li>
+                <li>Ibn al-Athir (o olhar árabe)</li>
+                <li>Tratado de Jaffa, 1192</li>
+              </ul></dd></div>
+            <div class="row"><dt>Historiografia</dt><dd>Jonathan Riley-Smith; Christopher Tyerman; Thomas Asbridge; Peter Frankopan</dd></div>
+            <div class="row"><dt>Cartografia</dt><dd>Rota da Primeira Cruzada (1096–1099); Estados Latinos do Oriente, conferidos em atlas histórico</dd></div>
+            <div class="row"><dt>Formatos</dt><dd>Deck em formato fechado, pronto para projetar + PDF para impressão + guia do professor</dd></div>
+            <div class="row"><dt>Edição</dt><dd>Fechada e protegida, sem edição pelo adquirente: o desenho de cada slide chega à sala exatamente como foi construído</dd></div>
+          </dl>
+          <p class="lc-foot">Catalogação na fonte: Acervo Hermes. Proibida a revenda e a redistribuição do arquivo; licença de uso em sala de aula pelo professor adquirente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MÉTODO -->
+  <section id="metodo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span class="cap-num">Capítulo 04</span>Como cada volume é construído</p>
+        <div class="rule"></div>
+        <h2>Método Hermes</h2>
+        <p>Cinco etapas, na mesma ordem, em todos os decks. É o que separa um acervo de uma pasta de slides soltos, e o que permite confiar no material antes de abri-lo: o método é público, a bibliografia também.</p>
+      </div>
+      <div class="method reveal">
+        <div class="step"><div class="n">I</div><h3>Pesquisa historiográfica</h3><p>Cada tema parte da bibliografia acadêmica atual, não de resumo escolar. O debate entre historiadores entra no slide.</p></div>
+        <div class="step"><div class="n">II</div><h3>Fontes primárias</h3><p>Crônicas, tratados, inscrições e imagens de época, com trecho legível, contexto e pergunta de leitura para a turma.</p></div>
+        <div class="step"><div class="n">III</div><h3>Narrativa</h3><p>Personagens, datas e viradas: a aula se organiza como uma história bem contada, que o aluno acompanha e lembra.</p></div>
+        <div class="step"><div class="n">IV</div><h3>Mapas conferidos</h3><p>Cartografia verificada marco a marco em atlas históricos. Nada de mapa decorativo ou fronteira inventada.</p></div>
+        <div class="step"><div class="n">V</div><h3>Matriz BNCC</h3><p>Cada deck fecha com a correspondência às habilidades da BNCC, para o seu planejamento e para a coordenação.</p></div>
+      </div>
+
+      <div class="bncc-band reveal">
+        <div>
+          <h3>BNCC sem achismo</h3>
+          <p>A matriz não é um selo colado no fim: ela orienta a construção. Cada habilidade aparece ligada a slides específicos, para você apontar, no planejamento, exatamente onde ela é trabalhada. Ao lado, dois exemplos reais da estante do 6º ano.</p>
+        </div>
+        <div class="bncc-codes">
+          <div class="code-card"><b>EF06HI01</b><p>Identificar diferentes formas de compreensão da noção de tempo e de periodização dos processos históricos: continuidades e rupturas.</p></div>
+          <div class="code-card"><b>EF06HI02</b><p>Identificar a gênese da produção do saber histórico e analisar o significado das fontes que originaram as diferentes formas de registro.</p></div>
+        </div>
+      </div>
+
+      <div class="di-band reveal">
+        <img class="di-mark" src="assets/marca-hermes.webp" alt="" width="714" height="925" loading="lazy" />
+        <div>
+          <h3>Desenho instrucional, não improviso</h3>
+          <p>Cada deck nasce de um plano: a habilidade da BNCC define o destino, a narrativa constrói o caminho, o documento de época faz a turma pensar e a pergunta de fechamento verifica o que ficou. É engenharia de aula, desenhada por um designer instrucional que também está em sala toda semana.</p>
+        </div>
+      </div>
+
+      <div style="height:22px"></div>
+
+      <div class="includes">
+        <div class="inc reveal"><span class="fmt">Arquivo 01</span><h3>Deck fechado, pronto para projetar</h3><p>O deck completo em formato fechado: é abrir e projetar. Layout, fontes, imagens e sequência chegam exatamente como foram desenhados, sem desconfigurar na máquina da escola.</p></div>
+        <div class="inc reveal"><span class="fmt">Arquivo 02</span><h3>PDF do deck</h3><p>Versão fechada para consulta rápida, impressão e compartilhamento com a coordenação.</p></div>
+        <div class="inc reveal"><span class="fmt">Arquivo 03</span><h3>Guia do professor</h3><p>Notas slide a slide: o que enfatizar, que pergunta abrir, onde os alunos costumam tropeçar.</p></div>
+        <div class="inc reveal"><span class="fmt">Arquivo 04</span><h3>Matriz BNCC</h3><p>Correspondência habilidade a habilidade, pronta para anexar ao planejamento.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERLÚDIO · COALBROOKDALE -->
+  <div class="interlude">
+    <div class="px" data-px><img src="assets/interludio-coalbrookdale.jpg" alt="Philipp Jakob Loutherbourg, Coalbrookdale à noite, 1801: forjas de ferro em chamas iluminando a noite industrial inglesa" loading="lazy" /></div>
+    <div class="interlude-shade" aria-hidden="true"></div>
+    <figure class="interlude-inner reveal">
+      <blockquote>Do pergaminho ao vapor, cada era entra no acervo com a sua própria imagem de época.</blockquote>
+      <figcaption>Philipp Jakob Loutherbourg · <i>Coalbrookdale à noite</i>, 1801 · Science Museum, Londres · domínio público</figcaption>
+    </figure>
+  </div>
+
+  <!-- COMPRAR -->
+  <section class="acquire" id="comprar">
+    <div class="acquire-bg" aria-hidden="true">
+      <video id="acquireVideo" src="assets/video-sala-leitura.mp4" poster="assets/fundo-compra.jpg" muted loop playsinline preload="metadata" tabindex="-1"></video>
+      <div class="acquire-veil"></div>
+    </div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span class="cap-num">Capítulo 05</span>Como funciona o pedido</p>
+        <div class="rule"></div>
+        <h2>Avulso ou a biblioteca inteira</h2>
+        <p>A ordem é uma só, em três passos: <strong>1)</strong> você monta o pedido no carrinho, <strong>2)</strong> finaliza pelo WhatsApp e <strong>3)</strong> paga e tem o acesso liberado, com o seu e-mail adicionado no Drive. Sem loja complicada e sem cadastro.</p>
+      </div>
+
+      <div class="buy-grid">
+        <div class="buy-card featured reveal">
+          <span class="best-badge">Melhor custo-benefício</span>
+          <p class="price-tag" style="margin:0 0 8px">Acesso completo</p>
+          <h3>A biblioteca inteira, num link só</h3>
+          <p class="sub">Todos os decks do Acervo Hermes, do 6º ao 9º ano, numa pasta única e organizada do Google Drive.</p>
+          <p class="buy-price"><b>R$ 150</b><span>pagamento único</span></p>
+          <p class="buy-once">Sem mensalidade e sem renovação. Pagou uma vez, o acervo é seu para usar nas suas turmas.</p>
+          <ul class="buy-list">
+            <li>Todos os decks do catálogo, de uma vez</li>
+            <li>Decks em formato fechado, prontos para projetar, + PDFs de cada deck</li>
+            <li>Formato fechado de propósito: nada desconfigura, nada se perde no caminho</li>
+            <li>Guias do professor e matrizes BNCC incluídos</li>
+            <li>Um link só, organizado por estantes (6º ao 9º)</li>
+          </ul>
+          <button class="btn btn-brass" type="button" data-buy-full>Quero o Acesso Completo · R$ 150</button>
+        </div>
+
+        <div class="buy-card reveal">
+          <p class="price-tag" style="margin:0 0 8px">Deck avulso</p>
+          <h3>Um deck de cada vez</h3>
+          <p class="sub">Precisa só de um tema para a próxima aula? Adicione ao carrinho e leve só ele.</p>
+          <p class="buy-price"><b>R$ 10</b><span>por deck</span></p>
+          <p class="buy-once">Monte o carrinho com quantos decks quiser: o site soma tudo automaticamente.</p>
+          <ul class="buy-list">
+            <li>Deck em formato fechado, pronto para projetar, + PDF do deck</li>
+            <li>Guia do professor e matriz BNCC do módulo</li>
+            <li>Faça as contas: a partir de 15 decks, o Acesso Completo já compensa</li>
+          </ul>
+          <a class="btn btn-ghost" href="#acervo">Escolher decks no catálogo</a>
+        </div>
+      </div>
+
+      <div class="how-steps">
+        <div class="how reveal"><div class="num">1</div><h3>Monte o pedido no carrinho</h3><p>Adicione os decks que quiser ao carrinho, a R$ 10 cada, ou escolha o Acesso Completo por R$ 150. O total aparece na hora, sem surpresa.</p></div>
+        <div class="how reveal"><div class="num">2</div><h3>Finalize pelo WhatsApp</h3><p>No carrinho, toque em finalizar: a mensagem já vai pronta, com a lista de decks e o total, para a conversa no WhatsApp.</p></div>
+        <div class="how reveal"><div class="num">3</div><h3>Pague e tenha o acesso liberado</h3><p>O pagamento é combinado na conversa. Confirmado, o seu e-mail é adicionado no Drive e o acesso fica liberado: no Acesso Completo, a pasta inteira; nos avulsos, os decks do pedido.</p></div>
+      </div>
+
+      <div style="height:54px"></div>
+
+      <div class="about-band reveal">
+        <div class="avatar" aria-hidden="true">H</div>
+        <div>
+          <h3>Quem cataloga o acervo</h3>
+          <p><strong style="color:var(--paper)">Biblioteca Hermes</strong> — o acervo de um professor de História em sala de aula e <strong style="color:var(--paper)">designer instrucional</strong>. Nasceu da própria prática: decks construídos para turmas reais, com o texto, as fontes e o cuidado que não se encontrava prontos. O desenho pedagógico segue a mesma mão: sequência didática, escolha dos documentos, perguntas de leitura e fechamento de cada aula são projetados como aprendizagem, não como enfeite. Cada volume é testado diante de alunos de verdade antes de entrar na estante. A aposta é simples: não se decora o que não se entende, e não se entende o que chega sem contexto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span class="cap-num">Capítulo 06</span>Balcão de informações</p>
+        <div class="rule"></div>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq reveal"><summary>Os slides são editáveis?</summary><div class="a"><p>Não, e isso é de propósito. Os decks são entregues em formato fechado, prontos para projetar: assim o desenho de cada slide, as fontes, as imagens e a sequência didática chegam à sua sala exatamente como foram construídos, sem desconfigurar no computador da escola e sem descaracterizar a obra. Junto vai o PDF, para consulta rápida e impressão.</p></div></details>
+        <details class="faq reveal"><summary>Como a BNCC entra em cada deck?</summary><div class="a"><p>Cada volume acompanha uma matriz de correspondência que liga as habilidades da BNCC aos slides em que elas são trabalhadas, pronta para anexar ao planejamento e apresentar à coordenação.</p></div></details>
+        <details class="faq reveal"><summary>As imagens e documentos têm fonte?</summary><div class="a"><p>Todas. Cada imagem, mapa e documento traz a fonte citada no rodapé do próprio slide, em padrão ABNT. É parte do método: ensinar História também é ensinar de onde o conhecimento vem.</p></div></details>
+        <details class="faq reveal"><summary>Posso usar em todas as minhas turmas?</summary><div class="a"><p>Pode. A licença cobre o uso pelo professor adquirente em todas as suas turmas e escolas. O que ela não cobre é revender, redistribuir o arquivo ou repassá-lo a outros professores.</p></div></details>
+        <details class="faq reveal"><summary>Como recebo depois de pagar?</summary><div class="a"><p>Confirmado o pagamento na conversa do WhatsApp, o seu e-mail é adicionado no Google Drive e o acesso fica liberado: no Acesso Completo, a pasta com todos os decks organizados por ano; nos decks avulsos, os decks do pedido.</p></div></details>
+        <details class="faq reveal"><summary>Vale mais a pena o avulso ou o Acesso Completo?</summary><div class="a"><p>Cada deck avulso custa R$ 10. O Acesso Completo custa R$ 150 e libera o acervo inteiro de uma vez: a partir de 15 decks, ele já sai mais barato, e você ainda recebe tudo organizado num link só.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" aria-label="Hermes — voltar ao topo">
+        <img class="mark" src="assets/marca-hermes.webp" alt="Marca de impressor da Hermes: letra H com asa em gravura preta sobre marfim, dentro de oval de colofão" width="714" height="925" loading="lazy" />
+        <span><b>HERMES</b><small>Biblioteca de Slides de História</small></span>
+      </a>
+      <p>Acervo de slides de História com profundidade historiográfica, fontes primárias e matriz BNCC. Feito por um professor de História e designer instrucional, para professores.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="#estantes">Estantes</a>
+      <a href="#acervo">Acervo</a>
+      <a href="#comprar">Comprar</a>
+      <a href="mailto:wallanlopes@gmail.com">wallanlopes@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- CARRINHO -->
+<button class="cart-fab" id="cartFab" type="button" aria-label="Abrir o carrinho">
+  Carrinho <span class="cart-count" id="cartCount">0</span> <span id="cartFabTotal">R$ 0</span>
+</button>
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de decks" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Seu pedido</h3>
+    <button class="cart-close" id="cartClose" type="button" aria-label="Fechar carrinho">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-upsell" id="cartUpsell">
+    <b>Acesso Completo · R$ 150</b>
+    <p id="cartUpsellText">Todos os decks do acervo num link só do Drive. O melhor custo-benefício da biblioteca.</p>
+    <button class="btn btn-brass btn-sm" type="button" data-buy-full style="width:100%">Trocar pelo Acesso Completo</button>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total do pedido</span><b id="cartTotal">R$ 0</b></div>
+    <button class="btn btn-brass" id="checkoutBtn" type="button">
+      <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+      Finalizar pelo WhatsApp
+    </button>
+    <div class="order-fallback" id="orderFallback">
+      <p>Seu pedido está montado abaixo. Copie e envie ao autor pelo WhatsApp ou pelo e-mail wallanlopes@gmail.com:</p>
+      <textarea id="orderText" readonly aria-label="Texto do pedido"></textarea>
+      <button class="btn btn-ghost btn-sm" id="copyOrderBtn" type="button">Copiar pedido</button>
+      <span class="copied" id="copyOrderMsg" role="status" aria-live="polite"></span>
+      <a class="btn btn-ghost btn-sm" id="orderMailBtn" href="mailto:wallanlopes@gmail.com">Enviar pedido por e-mail</a>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* marquee: duplicate track for seamless loop */
+  var track = $("#marqueeTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- parallax suave (hero + interlúdios) ---------- */
+  var pxEls = $$("[data-px]");
+  if (pxEls.length && !reduceMotion){
+    var pxTicking = false;
+    var updatePx = function(){
+      pxTicking = false;
+      var vh = window.innerHeight;
+      pxEls.forEach(function(el){
+        var host = el.parentElement.getBoundingClientRect();
+        if (host.bottom < -80 || host.top > vh + 80) return;
+        var prog = (host.top + host.height / 2 - vh / 2) / vh;
+        el.style.transform = "translateY(" + (prog * -34).toFixed(1) + "px)";
+      });
+    };
+    window.addEventListener("scroll", function(){
+      if (!pxTicking){ pxTicking = true; requestAnimationFrame(updatePx); }
+    }, {passive:true});
+    window.addEventListener("resize", updatePx);
+    updatePx();
+  }
+
+  /* ---------- contadores do hero ---------- */
+  var counters = $$("[data-count]");
+  if (counters.length){
+    var animateCount = function(el){
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      var prefix = el.getAttribute("data-prefix") || "";
+      var suffix = el.getAttribute("data-suffix") || "";
+      if (reduceMotion){ el.textContent = prefix + target + suffix; return; }
+      var t0 = null, dur = 1300;
+      var stepFn = function(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(stepFn);
+      };
+      requestAnimationFrame(stepFn);
+    };
+    if ("IntersectionObserver" in window){
+      var cio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
+        });
+      }, {threshold:.4});
+      counters.forEach(function(el){ cio.observe(el); });
+    } else {
+      counters.forEach(animateCount);
+    }
+  }
+
+  /* ---------- catalog filter ---------- */
+  var decks = $$("#decks .deck");
+  var catSearch = $("#catSearch");
+  var catCount = $("#catCount");
+  var catEmpty = $("#catEmpty");
+  var yearBtns = $$("[data-filter-year]");
+  var activeYear = "all";
+
+  function applyFilter(){
+    var q = (catSearch.value || "").toLowerCase().trim();
+    var visible = 0;
+    decks.forEach(function(d){
+      var okYear = activeYear === "all" || d.getAttribute("data-year") === activeYear;
+      var hay = (d.textContent + " " + (d.getAttribute("data-search")||"")).toLowerCase();
+      var okQ = !q || hay.indexOf(q) !== -1;
+      var show = okYear && okQ;
+      d.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    catEmpty.classList.toggle("show", visible === 0);
+    catCount.textContent = visible === 1 ? "1 volume nesta consulta" :
+      visible + " volumes nesta consulta" + (activeYear !== "all" ? " · estante do " + activeYear + "º ano" : " · todas as estantes");
+  }
+  function setYear(y){
+    activeYear = y;
+    yearBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-filter-year") === y ? "true" : "false"); });
+    applyFilter();
+  }
+  yearBtns.forEach(function(b){ b.addEventListener("click", function(){ setYear(b.getAttribute("data-filter-year")); }); });
+  catSearch.addEventListener("input", applyFilter);
+
+  /* shelves -> filter + scroll */
+  $$(".shelf").forEach(function(sh){
+    sh.addEventListener("click", function(){
+      setYear(sh.getAttribute("data-year"));
+      catSearch.value = "";
+      applyFilter();
+      document.getElementById("acervo").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  /* hero search -> catalog */
+  $("#heroSearch").addEventListener("submit", function(e){
+    e.preventDefault();
+    catSearch.value = $("#heroSearchInput").value;
+    setYear("all");
+    applyFilter();
+    document.getElementById("acervo").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  applyFilter();
+
+  /* ---------- carrinho ---------- */
+  /* WhatsApp do autor (DDI+DDD+número, só dígitos): o botão de finalizar
+     abre a conversa direto, com o pedido montado na mensagem. */
+  var WHATSAPP_NUMBER = "5521973683838";
+  var FULL_ACCESS = "ACESSO COMPLETO — Biblioteca Hermes inteira (Drive)";
+  var FULL_PRICE = 150, DECK_PRICE = 10;
+  var cart = {}; /* titulo -> preco */
+  var cartFab = $("#cartFab"), cartCount = $("#cartCount"), cartFabTotal = $("#cartFabTotal");
+  var drawer = $("#cartDrawer"), overlay = $("#cartOverlay");
+  var itemsBox = $("#cartItems"), totalEl = $("#cartTotal");
+  var upsellText = $("#cartUpsellText");
+  var fallback = $("#orderFallback"), orderText = $("#orderText"), orderMailBtn = $("#orderMailBtn");
+
+  function cartKeys(){ return Object.keys(cart); }
+  function cartTotal(){ return cartKeys().reduce(function(sum, k){ return sum + cart[k]; }, 0); }
+  function money(v){ return "R$ " + v; }
+
+  function renderCart(){
+    var keys = cartKeys(), total = cartTotal();
+    cartCount.textContent = keys.length;
+    cartFab.classList.toggle("is-empty", keys.length === 0);
+    cartFabTotal.textContent = money(total);
+    totalEl.textContent = money(total);
+    itemsBox.innerHTML = "";
+    if (!keys.length){
+      var empty = document.createElement("div");
+      empty.className = "cart-empty";
+      empty.textContent = "Seu carrinho está vazio. Passe pelo catálogo e adicione os decks que quiser, a R$ 10 cada.";
+      itemsBox.appendChild(empty);
+    }
+    keys.forEach(function(k){
+      var row = document.createElement("div");
+      row.className = "cart-item";
+      var info = document.createElement("div"); info.className = "ci-info";
+      var b = document.createElement("b"); b.textContent = k === FULL_ACCESS ? "Acesso Completo ao acervo" : k;
+      var sp = document.createElement("span"); sp.textContent = k === FULL_ACCESS ? "Link único do Drive · todos os decks" : "Deck avulso · formato fechado + PDF";
+      info.appendChild(b); info.appendChild(sp);
+      var price = document.createElement("span"); price.className = "ci-price"; price.textContent = money(cart[k]);
+      var rm = document.createElement("button");
+      rm.className = "ci-remove"; rm.type = "button"; rm.textContent = "Remover";
+      rm.setAttribute("aria-label", "Remover " + k + " do carrinho");
+      rm.addEventListener("click", function(){ delete cart[k]; syncButtons(); renderCart(); });
+      row.appendChild(info); row.appendChild(price); row.appendChild(rm);
+      itemsBox.appendChild(row);
+    });
+    var n = keys.filter(function(k){ return k !== FULL_ACCESS; }).length;
+    if (cart[FULL_ACCESS]){
+      upsellText.textContent = "Você já escolheu o acervo inteiro: todos os decks, num link só. Boa escolha.";
+    } else if (n >= 10){
+      upsellText.textContent = "Com " + n + " decks o carrinho já soma " + money(total) + ". Por " + money(FULL_PRICE) + " você leva o acervo inteiro, sem ficar escolhendo.";
+    } else {
+      upsellText.textContent = "Todos os decks do acervo num link só do Drive. O melhor custo-benefício da biblioteca.";
+    }
+    fallback.classList.remove("show");
+  }
+  function syncButtons(){
+    $$(".add-cart").forEach(function(btn){
+      var t = btn.getAttribute("data-add");
+      var inCart = !!cart[t];
+      btn.classList.toggle("added", inCart);
+      btn.textContent = inCart ? "No carrinho ✓ — tocar p/ remover" :
+        (btn.closest(".deck") ? "Adicionar ao carrinho · R$ 10" : "Adicionar");
+    });
+  }
+  $$(".add-cart").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var t = btn.getAttribute("data-add");
+      if (cart[t]) delete cart[t]; else cart[t] = DECK_PRICE;
+      syncButtons(); renderCart();
+      if (cart[t]) openCart();
+    });
+  });
+  $$("[data-buy-full]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      cart = {}; cart[FULL_ACCESS] = FULL_PRICE;
+      syncButtons(); renderCart(); openCart();
+    });
+  });
+
+  function openCart(){
+    drawer.classList.add("open"); overlay.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    $("#cartClose").focus();
+  }
+  function closeCart(){
+    drawer.classList.remove("open"); overlay.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    cartFab.focus();
+  }
+  cartFab.addEventListener("click", openCart);
+  $("#cartClose").addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && drawer.classList.contains("open")) closeCart(); });
+
+  function buildOrderMessage(){
+    var keys = cartKeys();
+    var lines = ["Olá! Quero adquirir material do Acervo Hermes:", ""];
+    keys.forEach(function(k){
+      lines.push(k === FULL_ACCESS ? "• ACESSO COMPLETO ao acervo (link do Drive com todos os decks) — R$ 150"
+                                   : "• " + k + " — R$ 10");
+    });
+    lines.push("", "Total: " + money(cartTotal()), "", "Aguardo as instruções de pagamento. Obrigado!");
+    return lines.join("\n");
+  }
+  $("#checkoutBtn").addEventListener("click", function(){
+    if (!cartKeys().length){
+      itemsBox.scrollIntoView({block:"start"});
+      return;
+    }
+    var msg = buildOrderMessage();
+    if (WHATSAPP_NUMBER){
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+    } else {
+      orderText.value = msg;
+      orderMailBtn.href = "mailto:wallanlopes@gmail.com?subject=" +
+        encodeURIComponent("Acervo Hermes — Pedido (" + money(cartTotal()) + ")") +
+        "&body=" + encodeURIComponent(msg);
+      fallback.classList.add("show");
+      fallback.scrollIntoView({block:"nearest", behavior:"smooth"});
+    }
+  });
+  $("#copyOrderBtn").addEventListener("click", function(){
+    var done = function(){ $("#copyOrderMsg").textContent = "Pedido copiado. É só colar no WhatsApp do autor."; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(orderText.value).then(done, function(){ orderText.select(); });
+    } else { orderText.select(); }
+  });
+  renderCart();
+
+  /* ---------- vídeo de fundo da seção de compra ----------
+     Atmosfera apenas, nunca player: sem controles, mudo e em
+     loop. Toca somente com a seção na tela; pausa ao sair e ao
+     trocar de aba. Em movimento reduzido, não toca — o CSS
+     troca o vídeo pelo pôster como fundo estático. */
+  var acquireVideo = $("#acquireVideo");
+  var acquireSection = $("#comprar");
+  if (acquireVideo && acquireSection){
+    var acquireWantsPlay = false;
+    if (reduceMotion){
+      acquireVideo.pause();
+      acquireVideo.removeAttribute("autoplay");
+    } else if ("IntersectionObserver" in window){
+      var avio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting){
+            acquireWantsPlay = true;
+            var p = acquireVideo.play();
+            if (p && p.catch) p.catch(function(){});
+          } else {
+            acquireWantsPlay = false;
+            acquireVideo.pause();
+          }
+        });
+      }, {threshold:.08});
+      avio.observe(acquireSection);
+      document.addEventListener("visibilitychange", function(){
+        if (document.hidden) acquireVideo.pause();
+        else if (acquireWantsPlay){ var p2 = acquireVideo.play(); if (p2 && p2.catch) p2.catch(function(){}); }
+      });
+    }
+  }
+
+  /* ---------- reveal ---------- */
+  var revealEls = $$(".reveal");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.05, rootMargin:"0px 0px 240px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
