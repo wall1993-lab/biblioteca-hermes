@@ -1196,6 +1196,28 @@ header.site .brand small{color:#6f5c36}
   box-shadow:inset 0 1px 0 rgba(227,192,124,.28),inset 0 -8px 14px rgba(20,4,6,.28);
 }
 
+
+/* ---------- prévia real dos decks ---------- */
+button.deck-cover{border:0;padding:0;width:100%;cursor:pointer;background:none;text-align:left;font:inherit}
+.preview-hint{position:absolute;left:12px;bottom:12px;background:rgba(18,8,8,.82);color:#f4efe6;border:1px solid rgba(201,163,92,.8);border-radius:99px;padding:7px 12px;font-size:.8rem;font-weight:600}
+.deck-cover:hover .preview-hint{background:var(--oxblood,#5c1618)}
+.preview-lb{position:fixed;inset:0;z-index:120;background:rgba(10,5,5,.92);display:none;align-items:center;justify-content:center;padding:14px}
+.preview-lb.open{display:flex}
+.preview-box{width:min(980px,100%);max-height:96vh;overflow:auto;background:linear-gradient(160deg,#4a1216,#2a0b0e 60%,#1c0709);border:1px solid rgba(201,163,92,.75);border-radius:14px;padding:16px;color:#f4efe6;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.preview-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:12px}
+.preview-head h3{margin:0;font-family:"Playfair Display",serif;font-size:clamp(1.25rem,4vw,1.9rem);line-height:1.15}
+.preview-head p{margin:4px 0 0;color:#d8c9a3;font-size:.92rem}
+.preview-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,163,92,.8);background:transparent;color:#f4efe6;font-size:1.3rem;cursor:pointer}
+.preview-stage{position:relative}
+.preview-stage img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid rgba(201,163,92,.55);touch-action:pan-y}
+.preview-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,163,92,.85);background:rgba(18,8,8,.78);color:#f4efe6;font-size:1.5rem;cursor:pointer}
+.preview-prev{left:10px}.preview-next{right:10px}
+.preview-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+.preview-count{font-family:"IBM Plex Mono",monospace;color:#d8c9a3}
+.preview-dots{display:flex;gap:8px}
+.preview-dots button{width:12px;height:12px;border-radius:50%;border:1px solid #c9a35c;background:transparent;cursor:pointer;padding:0}
+.preview-dots button.on{background:#c9a35c}
+@media (max-width:600px){.preview-lb{padding:8px}.preview-box{padding:12px}.preview-nav{width:42px;height:42px}.preview-foot .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -1333,120 +1355,378 @@ header.site .brand small{color:#6f5c36}
 
       <div class="decks" id="decks">
 
-        <article class="deck reveal" data-year="7" data-search="cruzadas idade media jerusalem saladino ricardo urbano ii fe guerra santa oriente estados latinos">
-          <div class="deck-cover">
-            <img src="assets/hero-delacroix.jpg" alt="Cavaleiros cruzados diante de muralhas, pintura de Larivière" loading="lazy" />
-            <span class="status ok">R$ 10 · avulso</span>
-            <span class="callno">CHAMADA H.7º.03</span>
-          </div>
-          <div class="deck-body">
-            <h3>As Cruzadas em Profundidade</h3>
-            <p>De Clermont a Jaffa: dois séculos de guerra, fé, comércio e encontro violento entre mundos, contados por crônicas dos dois lados.</p>
-            <div class="locked-strip" aria-label="Prévia do interior do deck, bloqueada">
-              <div class="blurred">Em 27 de novembro de 1095, Urbano II encerra o Concílio de Clermont e a resposta da multidão ecoa pelas crônicas: “Deus vult!”…</div>
-              <div class="locked-veil"><span class="lock-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Interior no acervo</div>
-            </div>
-            <dl class="ficha">
-              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
-              <div><dt>BNCC</dt><dd>Idade Média: intercâmbios e conflitos no Mediterrâneo; análise de fontes e de interpretações historiográficas</dd></div>
-              <div><dt>Fontes</dt><dd>Fulcher de Chartres; Ana Comnena, <i>A Alexíada</i>; Ibn al-Athir; Tratado de Jaffa (1192)</dd></div>
-              <div><dt>Mapas</dt><dd>Rota da Primeira Cruzada; Estados Latinos do Oriente</dd></div>
-            </dl>
-            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="As Cruzadas em Profundidade (7º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
-        </article>
-
-        <article class="deck reveal" data-year="6" data-search="mesopotamia entre rios sumeria escrita cuneiforme cidades tigre eufrates zigurate primeiras civilizacoes">
-          <div class="deck-cover">
-            <img src="assets/deck-mesopotamia.jpg" alt="Reconstrução de cidade mesopotâmica com zigurate entre dois rios, escribas em primeiro plano" loading="lazy" />
+        <article class="deck reveal" data-year="6" data-search="introdução à história">
+          <button class="deck-cover preview-open" type="button" data-preview="6ano-m1" data-title="Introdução à História" data-meta="6º ano · Módulo 1 · 13 slides" data-add="Introdução à História (6º ano, Módulo 1)" aria-label="Ver prévia de Introdução à História">
+            <img data-cover="6ano-m1" src="assets/previews/6ano-m1-1.jpg" alt="Capa real do deck Introdução à História" loading="lazy" />
             <span class="status ok">R$ 10 · avulso</span>
             <span class="callno">CHAMADA H.6º.01</span>
-          </div>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
           <div class="deck-body">
-            <h3>Entre Rios: Mesopotâmia</h3>
-            <p>Entre o Tigre e o Eufrates surgem a cidade, a escrita, a lei escrita e o Estado. O deck segue o fio da água até a tábua de argila.</p>
-            <div class="locked-strip" aria-label="Prévia do interior do deck, bloqueada">
-              <div class="blurred">Antes do alfabeto, houve a escrita cuneiforme: cunhas pressionadas na argila mole por escribas da Suméria, por volta de 3.300 a.C.…</div>
-              <div class="locked-veil"><span class="lock-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> Interior no acervo</div>
-            </div>
+            <h3>Introdução à História</h3>
+            <p>6º ano · Módulo 1. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
             <dl class="ficha">
-              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
-              <div><dt>BNCC</dt><dd>EF06HI02 — gênese do saber histórico e significado das fontes; formas de registro em sociedades antigas</dd></div>
-              <div><dt>Fontes</dt><dd>Tábuas cuneiformes de contabilidade; Código de Hamurabi (trechos); Epopeia de Gilgámesh</dd></div>
-              <div><dt>Mapas</dt><dd>Crescente Fértil; cidades-Estado sumérias; Babilônia</dd></div>
+              <div><dt>Slides</dt><dd>13 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
             </dl>
-            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Entre Rios: Mesopotâmia (6º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Introdução à História (6º ano, Módulo 1)">Adicionar ao carrinho · R$ 10</button></div></div>
         </article>
 
-        <article class="deck reveal" data-year="6" data-search="egito antigo nilo farao piramides gize hieroglifos rio nilo civilizacao egipcia">
-          <div class="deck-cover">
-            <img src="assets/deck-egito.jpg" alt="Pirâmides de Gizé vistas além do rio Nilo, com palmeiras em primeiro plano" loading="lazy" />
+        <article class="deck reveal" data-year="6" data-search="tempo e história">
+          <button class="deck-cover preview-open" type="button" data-preview="6ano-m2" data-title="Tempo e História" data-meta="6º ano · Módulo 2 · 18 slides" data-add="Tempo e História (6º ano, Módulo 2)" aria-label="Ver prévia de Tempo e História">
+            <img data-cover="6ano-m2" src="assets/previews/6ano-m2-1.jpg" alt="Capa real do deck Tempo e História" loading="lazy" />
             <span class="status ok">R$ 10 · avulso</span>
             <span class="callno">CHAMADA H.6º.02</span>
-          </div>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
           <div class="deck-body">
-            <h3>Egito Antigo: o Nilo e o poder</h3>
-            <p>Um rio que inunda em calendário, um faraó que se diz deus, uma escrita que dura 3 mil anos: como geografia vira poder.</p>
+            <h3>Tempo e História</h3>
+            <p>6º ano · Módulo 2. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
             <dl class="ficha">
-              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
-              <div><dt>BNCC</dt><dd>EF06HI01 — tempo e periodização; sociedades antigas e suas formas de registro e poder</dd></div>
-              <div><dt>Fontes</dt><dd>Hino ao Nilo; inscrições de túmulos; Pedra de Roseta e a decifração de Champollion</dd></div>
-              <div><dt>Mapas</dt><dd>Vale do Nilo; Alto e Baixo Egito; Gizé e Tebas</dd></div>
+              <div><dt>Slides</dt><dd>18 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
             </dl>
-            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Egito Antigo: o Nilo e o poder (6º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Tempo e História (6º ano, Módulo 2)">Adicionar ao carrinho · R$ 10</button></div></div>
         </article>
 
-        <article class="deck reveal" data-year="6" data-search="grecia antiga polis atenas democracia partenon mundo classico filosofia cidade estado">
-          <div class="deck-cover">
-            <img src="assets/deck-grecia.jpg" alt="Partenon sobre a Acrópole de Atenas sob céu claro" loading="lazy" />
+        <article class="deck reveal" data-year="6" data-search="ofícios dos historiadores e arqueólogos">
+          <button class="deck-cover preview-open" type="button" data-preview="6ano-m3" data-title="Ofícios dos historiadores e arqueólogos" data-meta="6º ano · Módulo 3 · 20 slides" data-add="Ofícios dos historiadores e arqueólogos (6º ano, Módulo 3)" aria-label="Ver prévia de Ofícios dos historiadores e arqueólogos">
+            <img data-cover="6ano-m3" src="assets/previews/6ano-m3-1.jpg" alt="Capa real do deck Ofícios dos historiadores e arqueólogos" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.6º.03</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>Ofícios dos historiadores e arqueólogos</h3>
+            <p>6º ano · Módulo 3. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Ofícios dos historiadores e arqueólogos (6º ano, Módulo 3)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="6" data-search="as origens da humanidade">
+          <button class="deck-cover preview-open" type="button" data-preview="6ano-m4" data-title="As origens da humanidade" data-meta="6º ano · Módulo 4 · 20 slides" data-add="As origens da humanidade (6º ano, Módulo 4)" aria-label="Ver prévia de As origens da humanidade">
+            <img data-cover="6ano-m4" src="assets/previews/6ano-m4-1.jpg" alt="Capa real do deck As origens da humanidade" loading="lazy" />
             <span class="status ok">R$ 10 · avulso</span>
             <span class="callno">CHAMADA H.6º.04</span>
-          </div>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
           <div class="deck-body">
-            <h3>Grécia: a pólis e a política</h3>
-            <p>Atenas inventa uma palavra que usamos até hoje, democracia, e exclui dela a maioria. O deck não esconde a contradição: explora.</p>
+            <h3>As origens da humanidade</h3>
+            <p>6º ano · Módulo 4. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
             <dl class="ficha">
-              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
-              <div><dt>BNCC</dt><dd>A invenção do mundo clássico e o contraponto com outras sociedades; cidadania ontem e hoje</dd></div>
-              <div><dt>Fontes</dt><dd>Tucídides, <i>Oração Fúnebre de Péricles</i>; cerâmica de figuras vermelhas; Constituição dos Atenienses</dd></div>
-              <div><dt>Mapas</dt><dd>Mundo grego e colônias; Atenas × Esparta; Guerras Médicas</dd></div>
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
             </dl>
-            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Grécia: a pólis e a política (6º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="As origens da humanidade (6º ano, Módulo 4)">Adicionar ao carrinho · R$ 10</button></div></div>
         </article>
 
-        <article class="deck reveal" data-year="7" data-search="feudalismo manuscritos idade media mosteiros escrita medieval senhores servos europa medieval">
-          <div class="deck-cover">
-            <img src="assets/deck-feudalismo.jpg" alt="Página de manuscrito medieval iluminado, Polychronicon de Ranulf Higden, com miniaturas e capitulares ornamentadas" loading="lazy" />
+        <article class="deck reveal" data-year="6" data-search="o período neolítico, a formação das primeiras cidades e a mesopotâmia">
+          <button class="deck-cover preview-open" type="button" data-preview="6ano-m5" data-title="O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia" data-meta="6º ano · Módulo 5 · 20 slides" data-add="O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia (6º ano, Módulo 5)" aria-label="Ver prévia de O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia">
+            <img data-cover="6ano-m5" src="assets/previews/6ano-m5-1.jpg" alt="Capa real do deck O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.6º.05</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia</h3>
+            <p>6º ano · Módulo 5. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia (6º ano, Módulo 5)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="6" data-search="o povoamento da américa">
+          <button class="deck-cover preview-open" type="button" data-preview="6ano-m6" data-title="O povoamento da América" data-meta="6º ano · Módulo 6 · 20 slides" data-add="O povoamento da América (6º ano, Módulo 6)" aria-label="Ver prévia de O povoamento da América">
+            <img data-cover="6ano-m6" src="assets/previews/6ano-m6-1.jpg" alt="Capa real do deck O povoamento da América" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.6º.06</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>O povoamento da América</h3>
+            <p>6º ano · Módulo 6. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="O povoamento da América (6º ano, Módulo 6)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="6" data-search="povos ameríndios: astecas e incas">
+          <button class="deck-cover preview-open" type="button" data-preview="6ano-m7" data-title="Povos ameríndios: astecas e incas" data-meta="6º ano · Módulo 7 · 20 slides" data-add="Povos ameríndios: astecas e incas (6º ano, Módulo 7)" aria-label="Ver prévia de Povos ameríndios: astecas e incas">
+            <img data-cover="6ano-m7" src="assets/previews/6ano-m7-1.jpg" alt="Capa real do deck Povos ameríndios: astecas e incas" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.6º.07</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>Povos ameríndios: astecas e incas</h3>
+            <p>6º ano · Módulo 7. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Povos ameríndios: astecas e incas (6º ano, Módulo 7)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="7" data-search="as cruzadas e o renascimento comercial e urbano">
+          <button class="deck-cover preview-open" type="button" data-preview="7ano-m1" data-title="As Cruzadas e o Renascimento Comercial e Urbano" data-meta="7º ano · Módulo 1 · 20 slides" data-add="As Cruzadas e o Renascimento Comercial e Urbano (7º ano, Módulo 1)" aria-label="Ver prévia de As Cruzadas e o Renascimento Comercial e Urbano">
+            <img data-cover="7ano-m1" src="assets/previews/7ano-m1-1.jpg" alt="Capa real do deck As Cruzadas e o Renascimento Comercial e Urbano" loading="lazy" />
             <span class="status ok">R$ 10 · avulso</span>
             <span class="callno">CHAMADA H.7º.01</span>
-          </div>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
           <div class="deck-body">
-            <h3>O Mundo dos Manuscritos</h3>
-            <p>Feudalismo lido pelas mãos de quem copiava livros à luz de vela: mosteiros, pergaminho, iluminuras e o controle da palavra escrita.</p>
+            <h3>As Cruzadas e o Renascimento Comercial e Urbano</h3>
+            <p>7º ano · Módulo 1. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
             <dl class="ficha">
-              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
-              <div><dt>BNCC</dt><dd>Sociedade feudal: senhores, servos e Igreja; produção e circulação do saber na Idade Média</dd></div>
-              <div><dt>Fontes</dt><dd>Manuscritos iluminados; <i>Polychronicon</i> de Ranulf Higden; regras monásticas</dd></div>
-              <div><dt>Mapas</dt><dd>Europa feudal c. 1100; rotas de peregrinação</dd></div>
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
             </dl>
-            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="O Mundo dos Manuscritos (7º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="As Cruzadas e o Renascimento Comercial e Urbano (7º ano, Módulo 1)">Adicionar ao carrinho · R$ 10</button></div></div>
         </article>
 
-        <article class="deck reveal" data-year="8" data-search="revolucao francesa bastilha 1789 iluminismo direitos do homem franca luis xvi queda da bastilha">
-          <div class="deck-cover">
-            <img src="assets/deck-revolucao-francesa.jpg" alt="Pintura da tomada da Bastilha em 14 de julho de 1789, com multidão armada diante da fortaleza" loading="lazy" />
+        <article class="deck reveal" data-year="7" data-search="a crise do século xiv">
+          <button class="deck-cover preview-open" type="button" data-preview="7ano-m2" data-title="A crise do século XIV" data-meta="7º ano · Módulo 2 · 20 slides" data-add="A crise do século XIV (7º ano, Módulo 2)" aria-label="Ver prévia de A crise do século XIV">
+            <img data-cover="7ano-m2" src="assets/previews/7ano-m2-1.jpg" alt="Capa real do deck A crise do século XIV" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.7º.02</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>A crise do século XIV</h3>
+            <p>7º ano · Módulo 2. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="A crise do século XIV (7º ano, Módulo 2)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="7" data-search="a construção dos estados modernos">
+          <button class="deck-cover preview-open" type="button" data-preview="7ano-m3" data-title="A construção dos Estados modernos" data-meta="7º ano · Módulo 3 · 20 slides" data-add="A construção dos Estados modernos (7º ano, Módulo 3)" aria-label="Ver prévia de A construção dos Estados modernos">
+            <img data-cover="7ano-m3" src="assets/previews/7ano-m3-1.jpg" alt="Capa real do deck A construção dos Estados modernos" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.7º.03</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>A construção dos Estados modernos</h3>
+            <p>7º ano · Módulo 3. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="A construção dos Estados modernos (7º ano, Módulo 3)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="7" data-search="o mercantilismo">
+          <button class="deck-cover preview-open" type="button" data-preview="7ano-m4" data-title="O mercantilismo" data-meta="7º ano · Módulo 4 · 20 slides" data-add="O mercantilismo (7º ano, Módulo 4)" aria-label="Ver prévia de O mercantilismo">
+            <img data-cover="7ano-m4" src="assets/previews/7ano-m4-1.jpg" alt="Capa real do deck O mercantilismo" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.7º.04</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>O mercantilismo</h3>
+            <p>7º ano · Módulo 4. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="O mercantilismo (7º ano, Módulo 4)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="7" data-search="os estados modernos europeus: estudos de caso">
+          <button class="deck-cover preview-open" type="button" data-preview="7ano-m5" data-title="Os Estados modernos europeus: estudos de caso" data-meta="7º ano · Módulo 5 · 20 slides" data-add="Os Estados modernos europeus: estudos de caso (7º ano, Módulo 5)" aria-label="Ver prévia de Os Estados modernos europeus: estudos de caso">
+            <img data-cover="7ano-m5" src="assets/previews/7ano-m5-1.jpg" alt="Capa real do deck Os Estados modernos europeus: estudos de caso" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.7º.05</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>Os Estados modernos europeus: estudos de caso</h3>
+            <p>7º ano · Módulo 5. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Os Estados modernos europeus: estudos de caso (7º ano, Módulo 5)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="8" data-search="a revolução industrial">
+          <button class="deck-cover preview-open" type="button" data-preview="8ano-m1" data-title="A Revolução Industrial" data-meta="8º ano · Módulo 1 · 20 slides" data-add="A Revolução Industrial (8º ano, Módulo 1)" aria-label="Ver prévia de A Revolução Industrial">
+            <img data-cover="8ano-m1" src="assets/previews/8ano-m1-1.jpg" alt="Capa real do deck A Revolução Industrial" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.8º.01</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>A Revolução Industrial</h3>
+            <p>8º ano · Módulo 1. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="A Revolução Industrial (8º ano, Módulo 1)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="8" data-search="as transformações decorrentes da revolução industrial">
+          <button class="deck-cover preview-open" type="button" data-preview="8ano-m2" data-title="As transformações decorrentes da Revolução Industrial" data-meta="8º ano · Módulo 2 · 20 slides" data-add="As transformações decorrentes da Revolução Industrial (8º ano, Módulo 2)" aria-label="Ver prévia de As transformações decorrentes da Revolução Industrial">
+            <img data-cover="8ano-m2" src="assets/previews/8ano-m2-1.jpg" alt="Capa real do deck As transformações decorrentes da Revolução Industrial" loading="lazy" />
             <span class="status ok">R$ 10 · avulso</span>
             <span class="callno">CHAMADA H.8º.02</span>
-          </div>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
           <div class="deck-body">
-            <h3>1789: A Queda da Bastilha</h3>
-            <p>Da crise do pão à Declaração dos Direitos do Homem: a Revolução Francesa dia a dia, com os documentos que a fizeram.</p>
+            <h3>As transformações decorrentes da Revolução Industrial</h3>
+            <p>8º ano · Módulo 2. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
             <dl class="ficha">
-              <div><dt>Slides</dt><dd>20 slides + notas do professor</dd></div>
-              <div><dt>BNCC</dt><dd>Iluminismo e revoluções burguesas; direitos, cidadania e seus limites no século XVIII</dd></div>
-              <div><dt>Fontes</dt><dd>Declaração dos Direitos do Homem e do Cidadão (1789); cadernos de queixas; imprensa revolucionária</dd></div>
-              <div><dt>Mapas</dt><dd>Paris revolucionária; a França e a Europa em guerra</dd></div>
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
             </dl>
-            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="1789: A Queda da Bastilha (8º ano)">Adicionar ao carrinho · R$ 10</button></div></div>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="As transformações decorrentes da Revolução Industrial (8º ano, Módulo 2)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="8" data-search="as origens do iluminismo">
+          <button class="deck-cover preview-open" type="button" data-preview="8ano-m3" data-title="As origens do Iluminismo" data-meta="8º ano · Módulo 3 · 20 slides" data-add="As origens do Iluminismo (8º ano, Módulo 3)" aria-label="Ver prévia de As origens do Iluminismo">
+            <img data-cover="8ano-m3" src="assets/previews/8ano-m3-1.jpg" alt="Capa real do deck As origens do Iluminismo" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.8º.03</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>As origens do Iluminismo</h3>
+            <p>8º ano · Módulo 3. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="As origens do Iluminismo (8º ano, Módulo 3)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="8" data-search="os iluministas e suas influências nas sociedades atuais">
+          <button class="deck-cover preview-open" type="button" data-preview="8ano-m4" data-title="Os iluministas e suas influências nas sociedades atuais" data-meta="8º ano · Módulo 4 · 20 slides" data-add="Os iluministas e suas influências nas sociedades atuais (8º ano, Módulo 4)" aria-label="Ver prévia de Os iluministas e suas influências nas sociedades atuais">
+            <img data-cover="8ano-m4" src="assets/previews/8ano-m4-1.jpg" alt="Capa real do deck Os iluministas e suas influências nas sociedades atuais" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.8º.04</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>Os iluministas e suas influências nas sociedades atuais</h3>
+            <p>8º ano · Módulo 4. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Os iluministas e suas influências nas sociedades atuais (8º ano, Módulo 4)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="8" data-search="a independência das treze colônias">
+          <button class="deck-cover preview-open" type="button" data-preview="8ano-m5" data-title="A Independência das Treze Colônias" data-meta="8º ano · Módulo 5 · 20 slides" data-add="A Independência das Treze Colônias (8º ano, Módulo 5)" aria-label="Ver prévia de A Independência das Treze Colônias">
+            <img data-cover="8ano-m5" src="assets/previews/8ano-m5-1.jpg" alt="Capa real do deck A Independência das Treze Colônias" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.8º.05</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>A Independência das Treze Colônias</h3>
+            <p>8º ano · Módulo 5. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="A Independência das Treze Colônias (8º ano, Módulo 5)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="9" data-search="república oligárquica: estruturas">
+          <button class="deck-cover preview-open" type="button" data-preview="9ano-m1" data-title="República Oligárquica: estruturas" data-meta="9º ano · Módulo 1 · 20 slides" data-add="República Oligárquica: estruturas (9º ano, Módulo 1)" aria-label="Ver prévia de República Oligárquica: estruturas">
+            <img data-cover="9ano-m1" src="assets/previews/9ano-m1-1.jpg" alt="Capa real do deck República Oligárquica: estruturas" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.9º.01</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>República Oligárquica: estruturas</h3>
+            <p>9º ano · Módulo 1. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="República Oligárquica: estruturas (9º ano, Módulo 1)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="9" data-search="república oligárquica: movimentos sociais">
+          <button class="deck-cover preview-open" type="button" data-preview="9ano-m2" data-title="República Oligárquica: movimentos sociais" data-meta="9º ano · Módulo 2 · 20 slides" data-add="República Oligárquica: movimentos sociais (9º ano, Módulo 2)" aria-label="Ver prévia de República Oligárquica: movimentos sociais">
+            <img data-cover="9ano-m2" src="assets/previews/9ano-m2-1.jpg" alt="Capa real do deck República Oligárquica: movimentos sociais" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.9º.02</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>República Oligárquica: movimentos sociais</h3>
+            <p>9º ano · Módulo 2. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="República Oligárquica: movimentos sociais (9º ano, Módulo 2)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="9" data-search="a crise da república oligárquica">
+          <button class="deck-cover preview-open" type="button" data-preview="9ano-m3" data-title="A crise da República Oligárquica" data-meta="9º ano · Módulo 3 · 20 slides" data-add="A crise da República Oligárquica (9º ano, Módulo 3)" aria-label="Ver prévia de A crise da República Oligárquica">
+            <img data-cover="9ano-m3" src="assets/previews/9ano-m3-1.jpg" alt="Capa real do deck A crise da República Oligárquica" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.9º.03</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>A crise da República Oligárquica</h3>
+            <p>9º ano · Módulo 3. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="A crise da República Oligárquica (9º ano, Módulo 3)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="9" data-search="as revoluções russas">
+          <button class="deck-cover preview-open" type="button" data-preview="9ano-m4" data-title="As Revoluções Russas" data-meta="9º ano · Módulo 4 · 20 slides" data-add="As Revoluções Russas (9º ano, Módulo 4)" aria-label="Ver prévia de As Revoluções Russas">
+            <img data-cover="9ano-m4" src="assets/previews/9ano-m4-1.jpg" alt="Capa real do deck As Revoluções Russas" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.9º.04</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>As Revoluções Russas</h3>
+            <p>9º ano · Módulo 4. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="As Revoluções Russas (9º ano, Módulo 4)">Adicionar ao carrinho · R$ 10</button></div></div>
+        </article>
+
+        <article class="deck reveal" data-year="9" data-search="os impactos da primeira guerra mundial">
+          <button class="deck-cover preview-open" type="button" data-preview="9ano-m5" data-title="Os impactos da Primeira Guerra Mundial" data-meta="9º ano · Módulo 5 · 20 slides" data-add="Os impactos da Primeira Guerra Mundial (9º ano, Módulo 5)" aria-label="Ver prévia de Os impactos da Primeira Guerra Mundial">
+            <img data-cover="9ano-m5" src="assets/previews/9ano-m5-1.jpg" alt="Capa real do deck Os impactos da Primeira Guerra Mundial" loading="lazy" />
+            <span class="status ok">R$ 10 · avulso</span>
+            <span class="callno">CHAMADA H.9º.05</span>
+            <span class="preview-hint">Ver prévia · capa + 2 slides</span>
+          </button>
+          <div class="deck-body">
+            <h3>Os impactos da Primeira Guerra Mundial</h3>
+            <p>9º ano · Módulo 5. Toque na capa para ver a capa real e dois slides internos deste deck, como ele chega para projetar.</p>
+            <dl class="ficha">
+              <div><dt>Slides</dt><dd>20 slides</dd></div>
+              <div><dt>Formato</dt><dd>Deck fechado, pronto para projetar, + PDF</dd></div>
+            </dl>
+            <div class="deck-actions"><button class="btn btn-brass btn-sm add-cart" type="button" data-add="Os impactos da Primeira Guerra Mundial (9º ano, Módulo 5)">Adicionar ao carrinho · R$ 10</button></div></div>
         </article>
 
       </div>
@@ -1655,10 +1935,31 @@ header.site .brand small{color:#6f5c36}
       <a href="#estantes">Estantes</a>
       <a href="#acervo">Acervo</a>
       <a href="#comprar">Comprar</a>
-      <a href="mailto:wallanlopes@gmail.com">wallanlopes@gmail.com</a>
+      <a href="mailto:hermesbiblio422@gmail.com">hermesbiblio422@gmail.com</a>
     </nav>
   </div>
 </footer>
+
+
+<!-- PRÉVIA REAL DO DECK -->
+<div class="preview-lb" id="previewLb" role="dialog" aria-modal="true" aria-label="Prévia do deck" aria-hidden="true">
+  <div class="preview-box">
+    <div class="preview-head">
+      <div><h3 id="previewTitle"></h3><p id="previewMeta"></p></div>
+      <button class="preview-close" id="previewClose" type="button" aria-label="Fechar prévia">×</button>
+    </div>
+    <div class="preview-stage">
+      <img id="previewImg" src="" alt="" />
+      <button class="preview-nav preview-prev" id="previewPrev" type="button" aria-label="Slide anterior">‹</button>
+      <button class="preview-nav preview-next" id="previewNext" type="button" aria-label="Próximo slide">›</button>
+    </div>
+    <div class="preview-foot">
+      <span class="preview-count" id="previewCount">1 / 3</span>
+      <div class="preview-dots" id="previewDots"></div>
+      <button class="btn btn-brass add-cart" id="previewAdd" type="button" data-add="">Adicionar ao carrinho · R$ 10</button>
+    </div>
+  </div>
+</div>
 
 <!-- CARRINHO -->
 <button class="cart-fab" id="cartFab" type="button" aria-label="Abrir o carrinho">
@@ -1683,11 +1984,11 @@ header.site .brand small{color:#6f5c36}
       Finalizar pelo WhatsApp
     </button>
     <div class="order-fallback" id="orderFallback">
-      <p>Seu pedido está montado abaixo. Copie e envie ao autor pelo WhatsApp ou pelo e-mail wallanlopes@gmail.com:</p>
+      <p>Seu pedido está montado abaixo. Copie e envie ao autor pelo WhatsApp ou pelo e-mail hermesbiblio422@gmail.com:</p>
       <textarea id="orderText" readonly aria-label="Texto do pedido"></textarea>
       <button class="btn btn-ghost btn-sm" id="copyOrderBtn" type="button">Copiar pedido</button>
       <span class="copied" id="copyOrderMsg" role="status" aria-live="polite"></span>
-      <a class="btn btn-ghost btn-sm" id="orderMailBtn" href="mailto:wallanlopes@gmail.com">Enviar pedido por e-mail</a>
+      <a class="btn btn-ghost btn-sm" id="orderMailBtn" href="mailto:hermesbiblio422@gmail.com">Enviar pedido por e-mail</a>
     </div>
   </div>
 </aside>
@@ -1868,7 +2169,7 @@ header.site .brand small{color:#6f5c36}
       var inCart = !!cart[t];
       btn.classList.toggle("added", inCart);
       btn.textContent = inCart ? "No carrinho ✓ — tocar p/ remover" :
-        (btn.closest(".deck") ? "Adicionar ao carrinho · R$ 10" : "Adicionar");
+        "Adicionar ao carrinho · R$ 10";
     });
   }
   $$(".add-cart").forEach(function(btn){
@@ -1923,7 +2224,7 @@ header.site .brand small{color:#6f5c36}
       window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
     } else {
       orderText.value = msg;
-      orderMailBtn.href = "mailto:wallanlopes@gmail.com?subject=" +
+      orderMailBtn.href = "mailto:hermesbiblio422@gmail.com?subject=" +
         encodeURIComponent("Acervo Hermes — Pedido (" + money(cartTotal()) + ")") +
         "&body=" + encodeURIComponent(msg);
       fallback.classList.add("show");
@@ -1937,6 +2238,86 @@ header.site .brand small{color:#6f5c36}
     } else { orderText.select(); }
   });
   renderCart();
+
+  /* ---------- prévia real: capa + 2 slides internos ---------- */
+  var previewLb = $("#previewLb"), previewImg = $("#previewImg");
+  var previewSlug = "", previewIdx = 0, previewTitleText = "";
+  var previewCache = {};
+  function loadPreview(slug){
+    if (!previewCache[slug]){
+      previewCache[slug] = fetch("assets/previews-data/" + slug + ".json")
+        .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(arr){ return arr.map(function(b){ return "data:image/jpeg;base64," + b; }); })
+        .catch(function(){ return [1,2,3].map(function(n){ return "assets/previews/" + slug + "-" + n + ".jpg"; }); });
+    }
+    return previewCache[slug];
+  }
+  /* capas reais carregadas sob demanda */
+  var coverImgs = $$("img[data-cover]");
+  var loadCover = function(img){
+    loadPreview(img.getAttribute("data-cover")).then(function(arr){ img.src = arr[0]; });
+  };
+  if ("IntersectionObserver" in window){
+    var cio2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting){ loadCover(en.target); cio2.unobserve(en.target); } });
+    }, {rootMargin:"400px"});
+    coverImgs.forEach(function(img){ cio2.observe(img); });
+  } else coverImgs.forEach(loadCover);
+  function previewShow(i){
+    previewIdx = (i + 3) % 3;
+    var slug = previewSlug, idx = previewIdx;
+    loadPreview(slug).then(function(arr){ if (previewSlug === slug && previewIdx === idx) previewImg.src = arr[idx]; });
+    previewImg.alt = (previewIdx === 0 ? "Capa real do deck " : "Slide interno real do deck ") + previewTitleText;
+    $("#previewCount").textContent = (previewIdx + 1) + " / 3";
+    $$("#previewDots button").forEach(function(d, j){ d.classList.toggle("on", j === previewIdx); });
+  }
+  function previewOpen(btn){
+    previewSlug = btn.getAttribute("data-preview");
+    previewTitleText = btn.getAttribute("data-title");
+    $("#previewTitle").textContent = previewTitleText;
+    $("#previewMeta").textContent = btn.getAttribute("data-meta") + " · prévia com capa e dois slides internos reais";
+    var add = $("#previewAdd");
+    add.setAttribute("data-add", btn.getAttribute("data-add"));
+    syncButtons();
+    var dots = $("#previewDots"); dots.innerHTML = "";
+    for (var j = 0; j < 3; j++){
+      var d = document.createElement("button");
+      d.type = "button"; d.setAttribute("aria-label", "Ir para a imagem " + (j + 1));
+      (function(n){ d.addEventListener("click", function(){ previewShow(n); }); })(j);
+      dots.appendChild(d);
+    }
+    previewLb.classList.add("open");
+    previewLb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    previewShow(0);
+    $("#previewClose").focus();
+  }
+  function previewCloseFn(){
+    previewLb.classList.remove("open");
+    previewLb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  $$(".preview-open").forEach(function(btn){
+    btn.addEventListener("click", function(){ previewOpen(btn); });
+  });
+  $("#previewClose").addEventListener("click", previewCloseFn);
+  $("#previewPrev").addEventListener("click", function(){ previewShow(previewIdx - 1); });
+  $("#previewNext").addEventListener("click", function(){ previewShow(previewIdx + 1); });
+  previewLb.addEventListener("click", function(e){ if (e.target === previewLb) previewCloseFn(); });
+  document.addEventListener("keydown", function(e){
+    if (!previewLb.classList.contains("open")) return;
+    if (e.key === "Escape") previewCloseFn();
+    if (e.key === "ArrowLeft") previewShow(previewIdx - 1);
+    if (e.key === "ArrowRight") previewShow(previewIdx + 1);
+  });
+  var touchX = null;
+  previewImg.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  previewImg.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) previewShow(previewIdx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, {passive:true});
 
   /* ---------- vídeo de fundo da seção de compra ----------
      Atmosfera apenas, nunca player: sem controles, mudo e em
