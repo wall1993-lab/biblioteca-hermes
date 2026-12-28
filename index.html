@@ -1335,7 +1335,7 @@ button.deck-cover{border:0;padding:0;width:100%;cursor:pointer;background:none;t
         <p class="kicker"><span class="cap-num">Capítulo 02</span>Catálogo geral</p>
         <div class="rule"></div>
         <h2>O acervo</h2>
-        <p>O catálogo fica recolhido: abra a estante do ano que quiser, ou busque por tema, e confira a ficha catalográfica de cada aula. Adicione as que quiser ao carrinho por <strong style="color:var(--paper)">R$ 10 cada</strong> — a ficha de cada volume está aberta, para decidir com o texto na frente.</p>
+        <p>Na página principal fica um exemplo de cada ano. Para ver a turma inteira, entre na página do ano ou busque por tema. Adicione as que quiser ao carrinho por <strong style="color:var(--paper)">R$ 10 cada</strong> — a ficha de cada volume está aberta, para decidir com o texto na frente.</p>
       </div>
 
       <div class="cat-tools">
@@ -1344,14 +1344,15 @@ button.deck-cover{border:0;padding:0;width:100%;cursor:pointer;background:none;t
           <input type="search" id="catSearch" placeholder="Buscar por tema, personagem, fonte…" aria-label="Buscar no acervo" />
         </label>
         <div class="chips" role="group" aria-label="Filtrar por ano">
-          <button class="chip" type="button" data-filter-year="all" aria-pressed="false">Abrir todos os anos</button>
-          <button class="chip" type="button" data-filter-year="6" aria-pressed="false">6º ano</button>
-          <button class="chip" type="button" data-filter-year="7" aria-pressed="false">7º ano</button>
-          <button class="chip" type="button" data-filter-year="8" aria-pressed="false">8º ano</button>
-          <button class="chip" type="button" data-filter-year="9" aria-pressed="false">9º ano</button>
+          <button class="chip" type="button" data-filter-year="examples" aria-pressed="true">Um exemplo de cada ano</button>
+          <button class="chip" type="button" data-filter-year="6" aria-pressed="false">Entrar no 6º ano</button>
+          <button class="chip" type="button" data-filter-year="7" aria-pressed="false">Entrar no 7º ano</button>
+          <button class="chip" type="button" data-filter-year="8" aria-pressed="false">Entrar no 8º ano</button>
+          <button class="chip" type="button" data-filter-year="9" aria-pressed="false">Entrar no 9º ano</button>
         </div>
       </div>
       <p class="cat-count" id="catCount" role="status"></p>
+      <button class="chip" type="button" id="catBack" style="display:none;margin-bottom:18px">← Voltar aos exemplos</button>
 
       <div class="decks" id="decks">
 
@@ -3282,24 +3283,32 @@ button.deck-cover{border:0;padding:0;width:100%;cursor:pointer;background:none;t
   var catCount = $("#catCount");
   var catEmpty = $("#catEmpty");
   var yearBtns = $$("[data-filter-year]");
-  var activeYear = null; /* catalogo recolhido: abre so quando pedir */
+  var activeYear = "examples"; /* home: um exemplo de cada ano */
+  var seenYear = {};
+  decks.forEach(function(d){
+    var y = d.getAttribute("data-year");
+    if (!seenYear[y]){ seenYear[y] = true; d.setAttribute("data-example","1"); }
+  });
+  var catBack = $("#catBack");
 
   function applyFilter(){
     var q = (catSearch.value || "").toLowerCase().trim();
-    var open = activeYear !== null || q.length > 0;
     var visible = 0;
     decks.forEach(function(d){
-      var okYear = !activeYear || activeYear === "all" || d.getAttribute("data-year") === activeYear;
       var hay = (d.textContent + " " + (d.getAttribute("data-search")||"")).toLowerCase();
       var okQ = !q || hay.indexOf(q) !== -1;
-      var show = open && okYear && okQ;
+      var show;
+      if (q) show = okQ;
+      else if (activeYear === "examples") show = d.getAttribute("data-example") === "1";
+      else show = d.getAttribute("data-year") === activeYear;
       d.style.display = show ? "" : "none";
       if (show) visible++;
     });
-    catEmpty.classList.toggle("show", open && visible === 0);
-    catCount.textContent = !open ? "Catálogo recolhido. Abra a estante de um ano ou busque um tema." :
-      visible === 1 ? "1 volume nesta consulta" :
-      visible + " volumes nesta consulta" + (activeYear && activeYear !== "all" ? " · estante do " + activeYear + "º ano" : " · todas as estantes");
+    catEmpty.classList.toggle("show", visible === 0);
+    catBack.style.display = (!q && activeYear !== "examples") ? "" : "none";
+    catCount.textContent = q ? (visible + " volumes nesta busca") :
+      activeYear === "examples" ? "Um exemplo de cada ano. Entre na página da turma para ver todas as aulas." :
+      visible + " aulas · página do " + activeYear + "º ano";
   }
   function setYear(y){
     activeYear = y;
@@ -3307,9 +3316,11 @@ button.deck-cover{border:0;padding:0;width:100%;cursor:pointer;background:none;t
     applyFilter();
   }
   yearBtns.forEach(function(b){ b.addEventListener("click", function(){
-    var y = b.getAttribute("data-filter-year");
-    setYear(activeYear === y ? null : y); /* tocar de novo recolhe */
+    catSearch.value = "";
+    setYear(b.getAttribute("data-filter-year"));
+    document.getElementById("acervo").scrollIntoView({behavior:"smooth", block:"start"});
   }); });
+  catBack.addEventListener("click", function(){ catSearch.value = ""; setYear("examples"); });
   catSearch.addEventListener("input", applyFilter);
 
   /* shelves -> filter + scroll */
@@ -3326,7 +3337,7 @@ button.deck-cover{border:0;padding:0;width:100%;cursor:pointer;background:none;t
   $("#heroSearch").addEventListener("submit", function(e){
     e.preventDefault();
     catSearch.value = $("#heroSearchInput").value;
-    setYear("all");
+    setYear("examples");
     applyFilter();
     document.getElementById("acervo").scrollIntoView({behavior:"smooth", block:"start"});
   });
@@ -3589,5 +3600,10 @@ button.deck-cover{border:0;padding:0;width:100%;cursor:pointer;background:none;t
   }
 })();
 </script>
+
+  <a href="#planner" id="plannerAlert" style="position:fixed;left:16px;bottom:16px;z-index:90;display:inline-flex;align-items:center;gap:9px;background:#3a0f14;color:#f3e3b3;border:1px solid #c9a45c;border-radius:999px;padding:12px 18px;font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.45)">
+    <span aria-hidden="true" style="width:9px;height:9px;border-radius:50%;background:#e8c97e;box-shadow:0 0 0 5px rgba(232,201,126,.22)"></span>
+    Planner do Professor 2027 · R$ 50
+  </a>
 </body>
 </html>
