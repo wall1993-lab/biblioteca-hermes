@@ -58,10 +58,10 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(255,248,236,.94);b
 .btn-ox{background:var(--ox);border-color:var(--ink);color:#fff}
 /* hero */
 .hero{padding:88px 0 72px;text-align:center}
-.seal{width:104px;height:104px;margin:0 auto 26px;position:relative}
+.seal{width:118px;height:118px;margin:0 auto 26px;position:relative;background:#16110c;border-radius:50%;border:2px solid #16110c;box-shadow:5px 5px 0 rgba(22,17,12,.9);outline:1px dashed rgba(247,239,219,.55);outline-offset:-9px}
 .seal svg{width:100%;height:100%;animation:spin 26s linear infinite}
 .seal-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;line-height:1.05}
-.seal-core small{font-size:.58rem;letter-spacing:.14em;font-weight:700}
+.seal-core small{font-size:.6rem;letter-spacing:.16em;font-weight:700;color:#f7efdb}.seal-core b{color:#fff}
 .seal-core b{font-size:1.06rem}
 @keyframes spin{to{transform:rotate(360deg)}}
 .proof-line{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;color:var(--taupe);margin-bottom:30px;flex-wrap:wrap}
@@ -295,8 +295,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
 <main id="top">
 
 <div class="hero"><div class="wrap">
-<div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="58" fill="#16110c"/><text fill="#f7efdb" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2.5"><textPath href="#sealPath">FUNDADOR VITALÍCIO · ACERVO HERMES · </textPath></text></svg><div class="seal-core"><small>NA ABERTURA</small><b>R$ 150</b></div></div>
-<div class="proof-line"><span class="dots"><img src="assets/previews/6ano-m11-1.jpg" alt=""/><img src="assets/previews/7ano-m1-1.jpg" alt=""/><img src="assets/previews/8ano-m1-1.jpg" alt=""/><img src="assets/previews/9ano-m1-1.jpg" alt=""/></span><span>Capas e prévias reais, do 6º ao 9º ano</span></div>
+<div class="seal" aria-hidden="true"><div class="seal-core"><small>FUNDADOR</small><small>VITALÍCIO</small><b>R$ 150</b><small>NA ABERTURA</small></div></div>
 <h1>Seu 2027 pronto <em>antes</em> da volta às aulas.</h1>
 <p class="lede"><strong>História sem resumo de apostila, pronta para projetar:</strong> narrativa, personagens, datas e texto de verdade em cada aula, para você entrar em sala com a aula construída, não com tópicos soltos.</p>
 <div class="hero-cta"><a class="btn btn-pill" href="#comprar">Quero ser fundador →</a><a class="btn" href="#acervo">Ver as aulas</a></div>
@@ -304,22 +303,6 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
 <form class="hero-search" id="heroSearch" role="search" aria-label="Buscar no acervo">
 <input type="search" id="heroSearchInput" placeholder="Buscar tema: Cruzadas, Mesopotâmia, Revolução…" aria-label="Buscar no acervo"/>
 <button type="submit">Buscar</button></form>
-
-<div class="demo reveal"><div class="shot"><img src="assets/previews/7ano-m1-1.jpg" alt="Capa real de uma aula do 7º ano do Acervo Hermes"/><span class="tag">Capa real de aula</span></div>
-<div class="demo-foot"><div><h3>Veja antes de pagar</h3><p>Cada aula do catálogo abre a capa real e dois slides internos.</p></div>
-<a class="btn" href="#acervo">Abrir o catálogo</a></div></div>
-
-<div class="rail-wrap"><div class="rail-head"><p class="eyebrow">Capas reais do acervo</p>
-<div class="rail-btns"><button class="rail-btn" type="button" data-rail="-1" aria-label="Capas anteriores">←</button>
-<button class="rail-btn" type="button" data-rail="1" aria-label="Próximas capas">→</button></div></div>
-<div class="rail" id="coverRail">
-<figure><img src="assets/previews/6ano-m11-1.jpg" alt="Capa real de aula do 6º ano" loading="lazy"/><figcaption><span>6º ano</span><span>Capa real</span></figcaption></figure>
-<figure><img src="assets/previews/7ano-m1-1.jpg" alt="Capa real de aula do 7º ano" loading="lazy"/><figcaption><span>7º ano</span><span>Capa real</span></figcaption></figure>
-<figure><img src="assets/previews/8ano-m1-1.jpg" alt="Capa real de aula do 8º ano" loading="lazy"/><figcaption><span>8º ano</span><span>Capa real</span></figcaption></figure>
-<figure><img src="assets/previews/9ano-m1-1.jpg" alt="Capa real de aula do 9º ano" loading="lazy"/><figcaption><span>9º ano</span><span>Capa real</span></figcaption></figure>
-<figure><img src="assets/deck-grecia.jpg" alt="Imagem de aula sobre a Grécia antiga" loading="lazy"/><figcaption><span>Grécia</span><span>6º ano</span></figcaption></figure>
-<figure><img src="assets/deck-revolucao-francesa.jpg" alt="Imagem de aula sobre a Revolução Francesa" loading="lazy"/><figcaption><span>Revolução</span><span>8º ano</span></figcaption></figure>
-</div><div class="rail-progress" aria-hidden="true"><i id="railBar"></i></div></div>
 </div></div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
@@ -379,7 +362,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
 <div class="decks" id="decks">
 <article class="deck reveal" data-year="6" data-search="introdução à história">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m1" data-title="Introdução à História" data-meta="6º ano · Módulo 1 · 13 slides" data-add="Introdução à História (6º ano, Módulo 1)" aria-label="Ver prévia de Introdução à História">
-            <img data-cover="6ano-m1" src="assets/previews/6ano-m1-1.jpg" alt="Capa real da aula Introdução à História" loading="lazy" />
+            <img data-cover="6ano-m1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Introdução à História" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.01</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -395,7 +378,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="tempo e história">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m2" data-title="Tempo e História" data-meta="6º ano · Módulo 2 · 18 slides" data-add="Tempo e História (6º ano, Módulo 2)" aria-label="Ver prévia de Tempo e História">
-            <img data-cover="6ano-m2" src="assets/previews/6ano-m2-1.jpg" alt="Capa real da aula Tempo e História" loading="lazy" />
+            <img data-cover="6ano-m2" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Tempo e História" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.02</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -411,7 +394,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="ofícios dos historiadores e arqueólogos">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m3" data-title="Ofícios dos historiadores e arqueólogos" data-meta="6º ano · Módulo 3 · 20 slides" data-add="Ofícios dos historiadores e arqueólogos (6º ano, Módulo 3)" aria-label="Ver prévia de Ofícios dos historiadores e arqueólogos">
-            <img data-cover="6ano-m3" src="assets/previews/6ano-m3-1.jpg" alt="Capa real da aula Ofícios dos historiadores e arqueólogos" loading="lazy" />
+            <img data-cover="6ano-m3" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Ofícios dos historiadores e arqueólogos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.03</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -427,7 +410,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="as origens da humanidade">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m4" data-title="As origens da humanidade" data-meta="6º ano · Módulo 4 · 20 slides" data-add="As origens da humanidade (6º ano, Módulo 4)" aria-label="Ver prévia de As origens da humanidade">
-            <img data-cover="6ano-m4" src="assets/previews/6ano-m4-1.jpg" alt="Capa real da aula As origens da humanidade" loading="lazy" />
+            <img data-cover="6ano-m4" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula As origens da humanidade" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.04</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -443,7 +426,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="o período neolítico, a formação das primeiras cidades e a mesopotâmia">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m5" data-title="O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia" data-meta="6º ano · Módulo 5 · 20 slides" data-add="O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia (6º ano, Módulo 5)" aria-label="Ver prévia de O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia">
-            <img data-cover="6ano-m5" src="assets/previews/6ano-m5-1.jpg" alt="Capa real da aula O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia" loading="lazy" />
+            <img data-cover="6ano-m5" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Período Neolítico, a formação das primeiras cidades e a Mesopotâmia" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.05</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -459,7 +442,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="o povoamento da américa">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m6" data-title="O povoamento da América" data-meta="6º ano · Módulo 6 · 20 slides" data-add="O povoamento da América (6º ano, Módulo 6)" aria-label="Ver prévia de O povoamento da América">
-            <img data-cover="6ano-m6" src="assets/previews/6ano-m6-1.jpg" alt="Capa real da aula O povoamento da América" loading="lazy" />
+            <img data-cover="6ano-m6" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O povoamento da América" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.06</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -475,7 +458,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="povos ameríndios: astecas e incas">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m7" data-title="Povos ameríndios: astecas e incas" data-meta="6º ano · Módulo 7 · 20 slides" data-add="Povos ameríndios: astecas e incas (6º ano, Módulo 7)" aria-label="Ver prévia de Povos ameríndios: astecas e incas">
-            <img data-cover="6ano-m7" src="assets/previews/6ano-m7-1.jpg" alt="Capa real da aula Povos ameríndios: astecas e incas" loading="lazy" />
+            <img data-cover="6ano-m7" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Povos ameríndios: astecas e incas" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.07</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -491,7 +474,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="os primeiros habitantes do brasil">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m8" data-title="Os primeiros habitantes do Brasil" data-meta="6º ano · Módulo 8 · 20 slides" data-add="Os primeiros habitantes do Brasil (6º ano, Módulo 8)" aria-label="Ver prévia de Os primeiros habitantes do Brasil">
-            <img data-cover="6ano-m8" src="assets/previews/6ano-m8-1.jpg" alt="Capa real da aula Os primeiros habitantes do Brasil" loading="lazy" />
+            <img data-cover="6ano-m8" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Os primeiros habitantes do Brasil" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.08</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -507,7 +490,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="africa diversidade etnica fontes">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m9" data-title="África: diversidade étnica e fontes para o estudo do passado" data-meta="6º ano · Módulo 9 · 20 slides" data-add="África: diversidade étnica e fontes para o estudo do passado (6º ano, Módulo 9)" aria-label="Ver prévia de África: diversidade étnica e fontes para o estudo do passado">
-            <img data-cover="6ano-m9" src="assets/previews/6ano-m9-1.jpg" alt="Capa real da aula África: diversidade étnica e fontes para o estudo do passado" loading="lazy" />
+            <img data-cover="6ano-m9" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula África: diversidade étnica e fontes para o estudo do passado" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.09</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -523,7 +506,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="berberes iorubas bantos africa amazigh">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m10" data-title="Berberes, iorubás e bantos" data-meta="6º ano · Módulo 10 · 20 slides" data-add="Berberes, iorubás e bantos (6º ano, Módulo 10)" aria-label="Ver prévia de Berberes, iorubás e bantos">
-            <img data-cover="6ano-m10" src="assets/previews/6ano-m10-1.jpg" alt="Capa real da aula Berberes, iorubás e bantos" loading="lazy" />
+            <img data-cover="6ano-m10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Berberes, iorubás e bantos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.10</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -539,7 +522,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="egito antigo nilo farao piramides">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m11" data-title="Egito Antigo" data-meta="6º ano · Módulo 11 · 20 slides" data-add="Egito Antigo (6º ano, Módulo 11)" aria-label="Ver prévia de Egito Antigo">
-            <img data-cover="6ano-m11" src="assets/previews/6ano-m11-1.jpg" alt="Capa real da aula Egito Antigo" loading="lazy" />
+            <img data-cover="6ano-m11" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Egito Antigo" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.11</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -555,7 +538,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="hebreus fenicios alfabeto levante monoteismo">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m12" data-title="Hebreus e Fenícios" data-meta="6º ano · Módulo 12 · 20 slides" data-add="Hebreus e Fenícios (6º ano, Módulo 12)" aria-label="Ver prévia de Hebreus e Fenícios">
-            <img data-cover="6ano-m12" src="assets/previews/6ano-m12-1.jpg" alt="Capa real da aula Hebreus e Fenícios" loading="lazy" />
+            <img data-cover="6ano-m12" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Hebreus e Fenícios" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.12</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -571,7 +554,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="grecia homero iliada polis esparta atenas arcaico">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m13" data-title="O Mundo Grego: Períodos Homérico e Arcaico" data-meta="6º ano · Módulo 13 · 20 slides" data-add="O Mundo Grego: Períodos Homérico e Arcaico (6º ano, Módulo 13)" aria-label="Ver prévia de O Mundo Grego: Períodos Homérico e Arcaico">
-            <img data-cover="6ano-m13" src="assets/previews/6ano-m13-1.jpg" alt="Capa real da aula O Mundo Grego: Períodos Homérico e Arcaico" loading="lazy" />
+            <img data-cover="6ano-m13" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Mundo Grego: Períodos Homérico e Arcaico" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.13</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -587,7 +570,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="grecia atenas esparta pericles alexandre helenismo democracia">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m14" data-title="O Mundo Grego: do Período Clássico ao Helenístico" data-meta="6º ano · Módulo 14 · 20 slides" data-add="O Mundo Grego: do Período Clássico ao Helenístico (6º ano, Módulo 14)" aria-label="Ver prévia de O Mundo Grego: do Período Clássico ao Helenístico">
-            <img data-cover="6ano-m14" src="assets/previews/6ano-m14-1.jpg" alt="Capa real da aula O Mundo Grego: do Período Clássico ao Helenístico" loading="lazy" />
+            <img data-cover="6ano-m14" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Mundo Grego: do Período Clássico ao Helenístico" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.14</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -603,7 +586,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="roma republica romulo senado plebeus patricios cartago anibal">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m15" data-title="Roma: do Nascimento à República" data-meta="6º ano · Módulo 15 · 20 slides" data-add="Roma: do Nascimento à República (6º ano, Módulo 15)" aria-label="Ver prévia de Roma: do Nascimento à República">
-            <img data-cover="6ano-m15" src="assets/previews/6ano-m15-1.jpg" alt="Capa real da aula Roma: do Nascimento à República" loading="lazy" />
+            <img data-cover="6ano-m15" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Roma: do Nascimento à República" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.15</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -619,7 +602,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="roma republica imperio cesar augusto graco espartaco sila">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m16" data-title="A Crise da República e o Surgimento do Império Romano" data-meta="6º ano · Módulo 16 · 20 slides" data-add="A Crise da República e o Surgimento do Império Romano (6º ano, Módulo 16)" aria-label="Ver prévia de A Crise da República e o Surgimento do Império Romano">
-            <img data-cover="6ano-m16" src="assets/previews/6ano-m16-1.jpg" alt="Capa real da aula A Crise da República e o Surgimento do Império Romano" loading="lazy" />
+            <img data-cover="6ano-m16" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Crise da República e o Surgimento do Império Romano" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.16</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -635,7 +618,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="roma imperio crise diocleciano constantino queda ocidente">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m17" data-title="A Crise do Império Romano" data-meta="6º ano · Módulo 17 · 20 slides" data-add="A Crise do Império Romano (6º ano, Módulo 17)" aria-label="Ver prévia de A Crise do Império Romano">
-            <img data-cover="6ano-m17" src="assets/previews/6ano-m17-1.jpg" alt="Capa real da aula A Crise do Império Romano" loading="lazy" />
+            <img data-cover="6ano-m17" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Crise do Império Romano" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.17</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -651,7 +634,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="encontro romanica germanica francos visigodos teodorico clovis tacito">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m18" data-title="O Encontro das Culturas Românica e Germânica" data-meta="6º ano · Módulo 18 · 20 slides" data-add="O Encontro das Culturas Românica e Germânica (6º ano, Módulo 18)" aria-label="Ver prévia de O Encontro das Culturas Românica e Germânica">
-            <img data-cover="6ano-m18" src="assets/previews/6ano-m18-1.jpg" alt="Capa real da aula O Encontro das Culturas Românica e Germânica" loading="lazy" />
+            <img data-cover="6ano-m18" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Encontro das Culturas Românica e Germânica" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.18</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -667,7 +650,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="francos clóvis carlos magno merovíngios carolíngios verdun">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m19" data-title="O Reino dos Francos" data-meta="6º ano · Módulo 19 · 20 slides" data-add="O Reino dos Francos (6º ano, Módulo 19)" aria-label="Ver prévia de O Reino dos Francos">
-            <img data-cover="6ano-m19" src="assets/previews/6ano-m19-1.jpg" alt="Capa real da aula O Reino dos Francos" loading="lazy" />
+            <img data-cover="6ano-m19" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Reino dos Francos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.19</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -683,7 +666,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="isla maome hegira califado omiadas abassidas bagda al-andalus">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m20" data-title="O Surgimento do Islã e a Expansão Árabe" data-meta="6º ano · Módulo 20 · 20 slides" data-add="O Surgimento do Islã e a Expansão Árabe (6º ano, Módulo 20)" aria-label="Ver prévia de O Surgimento do Islã e a Expansão Árabe">
-            <img data-cover="6ano-m20" src="assets/previews/6ano-m20-1.jpg" alt="Capa real da aula O Surgimento do Islã e a Expansão Árabe" loading="lazy" />
+            <img data-cover="6ano-m20" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Surgimento do Islã e a Expansão Árabe" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.20</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -699,7 +682,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="china india confucio budismo ashoka rota seda han tang song castas">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m21" data-title="Povos do Oriente: China e Índia" data-meta="6º ano · Módulo 21 · 20 slides" data-add="Povos do Oriente: China e Índia (6º ano, Módulo 21)" aria-label="Ver prévia de Povos do Oriente: China e Índia">
-            <img data-cover="6ano-m21" src="assets/previews/6ano-m21-1.jpg" alt="Capa real da aula Povos do Oriente: China e Índia" loading="lazy" />
+            <img data-cover="6ano-m21" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Povos do Oriente: China e Índia" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.21</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -715,7 +698,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="feudalismo feudo senhorio servidao vassalagem castelo campones fulberto">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m22" data-title="Feudalismo: a Vida nos Feudos" data-meta="6º ano · Módulo 22 · 20 slides" data-add="Feudalismo: a Vida nos Feudos (6º ano, Módulo 22)" aria-label="Ver prévia de Feudalismo: a Vida nos Feudos">
-            <img data-cover="6ano-m22" src="assets/previews/6ano-m22-1.jpg" alt="Capa real da aula Feudalismo: a Vida nos Feudos" loading="lazy" />
+            <img data-cover="6ano-m22" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Feudalismo: a Vida nos Feudos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.22</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -731,7 +714,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="feudalismo sociedade estamental tres ordens igreja clero nobreza camponeses adalberao">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m23" data-title="Feudalismo: a Sociedade Estamental e a Igreja" data-meta="6º ano · Módulo 23 · 20 slides" data-add="Feudalismo: a Sociedade Estamental e a Igreja (6º ano, Módulo 23)" aria-label="Ver prévia de Feudalismo: a Sociedade Estamental e a Igreja">
-            <img data-cover="6ano-m23" src="assets/previews/6ano-m23-1.jpg" alt="Capa real da aula Feudalismo: a Sociedade Estamental e a Igreja" loading="lazy" />
+            <img data-cover="6ano-m23" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Feudalismo: a Sociedade Estamental e a Igreja" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.23</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -747,7 +730,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="6" data-search="imperio romano oriente bizancio constantinopla justiniano teodora ana comnena">
           <button class="deck-cover preview-open" type="button" data-preview="6ano-m24" data-title="O Império Romano do Oriente" data-meta="6º ano · Módulo 24 · 20 slides" data-add="O Império Romano do Oriente (6º ano, Módulo 24)" aria-label="Ver prévia de O Império Romano do Oriente">
-            <img data-cover="6ano-m24" src="assets/previews/6ano-m24-1.jpg" alt="Capa real da aula O Império Romano do Oriente" loading="lazy" />
+            <img data-cover="6ano-m24" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Império Romano do Oriente" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.6º.24</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -763,7 +746,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="as cruzadas e o renascimento comercial e urbano">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m1" data-title="As Cruzadas e o Renascimento Comercial e Urbano" data-meta="7º ano · Módulo 1 · 20 slides" data-add="As Cruzadas e o Renascimento Comercial e Urbano (7º ano, Módulo 1)" aria-label="Ver prévia de As Cruzadas e o Renascimento Comercial e Urbano">
-            <img data-cover="7ano-m1" src="assets/previews/7ano-m1-1.jpg" alt="Capa real da aula As Cruzadas e o Renascimento Comercial e Urbano" loading="lazy" />
+            <img data-cover="7ano-m1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula As Cruzadas e o Renascimento Comercial e Urbano" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.01</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -779,7 +762,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="a crise do século xiv">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m2" data-title="A crise do século XIV" data-meta="7º ano · Módulo 2 · 20 slides" data-add="A crise do século XIV (7º ano, Módulo 2)" aria-label="Ver prévia de A crise do século XIV">
-            <img data-cover="7ano-m2" src="assets/previews/7ano-m2-1.jpg" alt="Capa real da aula A crise do século XIV" loading="lazy" />
+            <img data-cover="7ano-m2" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A crise do século XIV" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.02</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -795,7 +778,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="a construção dos estados modernos">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m3" data-title="A construção dos Estados modernos" data-meta="7º ano · Módulo 3 · 20 slides" data-add="A construção dos Estados modernos (7º ano, Módulo 3)" aria-label="Ver prévia de A construção dos Estados modernos">
-            <img data-cover="7ano-m3" src="assets/previews/7ano-m3-1.jpg" alt="Capa real da aula A construção dos Estados modernos" loading="lazy" />
+            <img data-cover="7ano-m3" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A construção dos Estados modernos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.03</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -811,7 +794,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="o mercantilismo">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m4" data-title="O mercantilismo" data-meta="7º ano · Módulo 4 · 20 slides" data-add="O mercantilismo (7º ano, Módulo 4)" aria-label="Ver prévia de O mercantilismo">
-            <img data-cover="7ano-m4" src="assets/previews/7ano-m4-1.jpg" alt="Capa real da aula O mercantilismo" loading="lazy" />
+            <img data-cover="7ano-m4" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O mercantilismo" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.04</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -827,7 +810,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="os estados modernos europeus: estudos de caso">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m5" data-title="Os Estados modernos europeus: estudos de caso" data-meta="7º ano · Módulo 5 · 20 slides" data-add="Os Estados modernos europeus: estudos de caso (7º ano, Módulo 5)" aria-label="Ver prévia de Os Estados modernos europeus: estudos de caso">
-            <img data-cover="7ano-m5" src="assets/previews/7ano-m5-1.jpg" alt="Capa real da aula Os Estados modernos europeus: estudos de caso" loading="lazy" />
+            <img data-cover="7ano-m5" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Os Estados modernos europeus: estudos de caso" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.05</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -843,7 +826,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="o nascimento do pensamento moderno">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m6" data-title="O nascimento do pensamento moderno" data-meta="7º ano · Módulo 6 · 20 slides" data-add="O nascimento do pensamento moderno (7º ano, Módulo 6)" aria-label="Ver prévia de O nascimento do pensamento moderno">
-            <img data-cover="7ano-m6" src="assets/previews/7ano-m6-1.jpg" alt="Capa real da aula O nascimento do pensamento moderno" loading="lazy" />
+            <img data-cover="7ano-m6" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O nascimento do pensamento moderno" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.06</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -859,7 +842,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="renascimento cultural">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m7" data-title="O Renascimento cultural" data-meta="7º ano · Módulo 7 · 20 slides" data-add="O Renascimento cultural (7º ano, Módulo 7)" aria-label="Ver prévia de O Renascimento cultural">
-            <img data-cover="7ano-m7" src="assets/previews/7ano-m7-1.jpg" alt="Capa real da aula O Renascimento cultural" loading="lazy" />
+            <img data-cover="7ano-m7" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Renascimento cultural" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.07</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -875,7 +858,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="reformas religiosas lutero calvino">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m8" data-title="As Reformas religiosas" data-meta="7º ano · Módulo 8 · 20 slides" data-add="As Reformas religiosas (7º ano, Módulo 8)" aria-label="Ver prévia de As Reformas religiosas">
-            <img data-cover="7ano-m8" src="assets/previews/7ano-m8-1.jpg" alt="Capa real da aula As Reformas religiosas" loading="lazy" />
+            <img data-cover="7ano-m8" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula As Reformas religiosas" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.08</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -891,7 +874,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="reforma catolica trento contrarreforma jesuitas">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m9" data-title="A Reforma Católica" data-meta="7º ano · Módulo 9 · 20 slides" data-add="A Reforma Católica (7º ano, Módulo 9)" aria-label="Ver prévia de A Reforma Católica">
-            <img data-cover="7ano-m9" src="assets/previews/7ano-m9-1.jpg" alt="Capa real da aula A Reforma Católica" loading="lazy" />
+            <img data-cover="7ano-m9" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Reforma Católica" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.09</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -907,7 +890,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="expansao maritima navegacoes portugal espanha cabral colombo">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m10" data-title="A Expansão Marítima Europeia" data-meta="7º ano · Módulo 10 · 20 slides" data-add="A Expansão Marítima Europeia (7º ano, Módulo 10)" aria-label="Ver prévia de A Expansão Marítima Europeia">
-            <img data-cover="7ano-m10" src="assets/previews/7ano-m10-1.jpg" alt="Capa real da aula A Expansão Marítima Europeia" loading="lazy" />
+            <img data-cover="7ano-m10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Expansão Marítima Europeia" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.10</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -923,7 +906,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="expansao contato conquista comercio escravidao colombina tenochtitlan plantation quilombos">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m11" data-title="Expansão Marítima e Contato: Europa, África, Ásia e América" data-meta="7º ano · Módulo 11 · 20 slides" data-add="Expansão Marítima e Contato: Europa, África, Ásia e América (7º ano, Módulo 11)" aria-label="Ver prévia de Expansão Marítima e Contato: Europa, África, Ásia e América">
-            <img data-cover="7ano-m11" src="assets/previews/7ano-m11-1.jpg" alt="Capa real da aula Expansão Marítima e Contato: Europa, África, Ásia e América" loading="lazy" />
+            <img data-cover="7ano-m11" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Expansão Marítima e Contato: Europa, África, Ásia e América" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.11</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -939,7 +922,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="trafico escravizados atlantico africa palmares abolicao">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m12" data-title="O Tráfico de Escravizados no Atlântico" data-meta="7º ano · Módulo 12 · 20 slides" data-add="O Tráfico de Escravizados no Atlântico (7º ano, Módulo 12)" aria-label="Ver prévia de O Tráfico de Escravizados no Atlântico">
-            <img data-cover="7ano-m12" src="assets/previews/7ano-m12-1.jpg" alt="Capa real da aula O Tráfico de Escravizados no Atlântico" loading="lazy" />
+            <img data-cover="7ano-m12" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Tráfico de Escravizados no Atlântico" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.12</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -955,7 +938,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="conquista americas cortes pizarro tenochtitlan incas mexicas malinche">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m13" data-title="A Conquista das Américas" data-meta="7º ano · Módulo 13 · 20 slides" data-add="A Conquista das Américas (7º ano, Módulo 13)" aria-label="Ver prévia de A Conquista das Américas">
-            <img data-cover="7ano-m13" src="assets/previews/7ano-m13-1.jpg" alt="Capa real da aula A Conquista das Américas" loading="lazy" />
+            <img data-cover="7ano-m13" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Conquista das Américas" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.13</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -971,7 +954,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="pre-colonial pau-brasil caminha escambo cabral feitorias">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m14" data-title="O Período Pré-Colonial na América Portuguesa" data-meta="7º ano · Módulo 14 · 20 slides" data-add="O Período Pré-Colonial na América Portuguesa (7º ano, Módulo 14)" aria-label="Ver prévia de O Período Pré-Colonial na América Portuguesa">
-            <img data-cover="7ano-m14" src="assets/previews/7ano-m14-1.jpg" alt="Capa real da aula O Período Pré-Colonial na América Portuguesa" loading="lazy" />
+            <img data-cover="7ano-m14" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Período Pré-Colonial na América Portuguesa" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.14</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -987,7 +970,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="colonizacao capitanias governo-geral acucar engenho jesuitas">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m15" data-title="A Colonização Portuguesa na América" data-meta="7º ano · Módulo 15 · 20 slides" data-add="A Colonização Portuguesa na América (7º ano, Módulo 15)" aria-label="Ver prévia de A Colonização Portuguesa na América">
-            <img data-cover="7ano-m15" src="assets/previews/7ano-m15-1.jpg" alt="Capa real da aula A Colonização Portuguesa na América" loading="lazy" />
+            <img data-cover="7ano-m15" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Colonização Portuguesa na América" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.15</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1003,7 +986,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="sociedade colonial engenho senzala palmares antonil irmandades mestiçagem">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m16" data-title="A Formação da Sociedade Colonial" data-meta="7º ano · Módulo 16 · 20 slides" data-add="A Formação da Sociedade Colonial (7º ano, Módulo 16)" aria-label="Ver prévia de A Formação da Sociedade Colonial">
-            <img data-cover="7ano-m16" src="assets/previews/7ano-m16-1.jpg" alt="Capa real da aula A Formação da Sociedade Colonial" loading="lazy" />
+            <img data-cover="7ano-m16" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Formação da Sociedade Colonial" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.16</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1019,7 +1002,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="invasões francesas holandeses nassau guararapes açúcar pernambuco">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m17" data-title="As Invasões Estrangeiras na América Portuguesa" data-meta="7º ano · Módulo 17 · 20 slides" data-add="As Invasões Estrangeiras na América Portuguesa (7º ano, Módulo 17)" aria-label="Ver prévia de As Invasões Estrangeiras na América Portuguesa">
-            <img data-cover="7ano-m17" src="assets/previews/7ano-m17-1.jpg" alt="Capa real da aula As Invasões Estrangeiras na América Portuguesa" loading="lazy" />
+            <img data-cover="7ano-m17" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula As Invasões Estrangeiras na América Portuguesa" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.17</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1035,7 +1018,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="sertanistas bandeiras guaira palmares tratado madri moncoes amazonia">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m18" data-title="Os Sertanistas e a Expansão Territorial" data-meta="7º ano · Módulo 18 · 20 slides" data-add="Os Sertanistas e a Expansão Territorial (7º ano, Módulo 18)" aria-label="Ver prévia de Os Sertanistas e a Expansão Territorial">
-            <img data-cover="7ano-m18" src="assets/previews/7ano-m18-1.jpg" alt="Capa real da aula Os Sertanistas e a Expansão Territorial" loading="lazy" />
+            <img data-cover="7ano-m18" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Os Sertanistas e a Expansão Territorial" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.18</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1051,7 +1034,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="indigenas aldeamentos missoes ajuricaba diretorio pombal resistencia escravizacao indigena">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m19" data-title="Os Indígenas na América Portuguesa" data-meta="7º ano · Módulo 19 · 20 slides" data-add="Os Indígenas na América Portuguesa (7º ano, Módulo 19)" aria-label="Ver prévia de Os Indígenas na América Portuguesa">
-            <img data-cover="7ano-m19" src="assets/previews/7ano-m19-1.jpg" alt="Capa real da aula Os Indígenas na América Portuguesa" loading="lazy" />
+            <img data-cover="7ano-m19" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Os Indígenas na América Portuguesa" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.19</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1067,7 +1050,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="negros africanos escravidao quilombo palmares irmandade rosario alforria esperanca garcia">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m20" data-title="Os Negros na América Portuguesa" data-meta="7º ano · Módulo 20 · 20 slides" data-add="Os Negros na América Portuguesa (7º ano, Módulo 20)" aria-label="Ver prévia de Os Negros na América Portuguesa">
-            <img data-cover="7ano-m20" src="assets/previews/7ano-m20-1.jpg" alt="Capa real da aula Os Negros na América Portuguesa" loading="lazy" />
+            <img data-cover="7ano-m20" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Os Negros na América Portuguesa" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.20</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1083,7 +1066,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="ouro metais preciosos minas gerais quinto derrama antonil escravidao diamantes">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m21" data-title="A Descoberta de Metais Preciosos" data-meta="7º ano · Módulo 21 · 20 slides" data-add="A Descoberta de Metais Preciosos (7º ano, Módulo 21)" aria-label="Ver prévia de A Descoberta de Metais Preciosos">
-            <img data-cover="7ano-m21" src="assets/previews/7ano-m21-1.jpg" alt="Capa real da aula A Descoberta de Metais Preciosos" loading="lazy" />
+            <img data-cover="7ano-m21" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Descoberta de Metais Preciosos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.21</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1099,7 +1082,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="7" data-search="sociedade mineradora minas ouro vila rica irmandades barroco aleijadinho chica da silva cartas chilenas">
           <button class="deck-cover preview-open" type="button" data-preview="7ano-m22" data-title="A Sociedade Mineradora" data-meta="7º ano · Módulo 22 · 20 slides" data-add="A Sociedade Mineradora (7º ano, Módulo 22)" aria-label="Ver prévia de A Sociedade Mineradora">
-            <img data-cover="7ano-m22" src="assets/previews/7ano-m22-1.jpg" alt="Capa real da aula A Sociedade Mineradora" loading="lazy" />
+            <img data-cover="7ano-m22" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Sociedade Mineradora" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.7º.22</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1115,7 +1098,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="a revolução industrial">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m1" data-title="A Revolução Industrial" data-meta="8º ano · Módulo 1 · 20 slides" data-add="A Revolução Industrial (8º ano, Módulo 1)" aria-label="Ver prévia de A Revolução Industrial">
-            <img data-cover="8ano-m1" src="assets/previews/8ano-m1-1.jpg" alt="Capa real da aula A Revolução Industrial" loading="lazy" />
+            <img data-cover="8ano-m1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Revolução Industrial" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.01</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1131,7 +1114,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="as transformações decorrentes da revolução industrial">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m2" data-title="As transformações decorrentes da Revolução Industrial" data-meta="8º ano · Módulo 2 · 20 slides" data-add="As transformações decorrentes da Revolução Industrial (8º ano, Módulo 2)" aria-label="Ver prévia de As transformações decorrentes da Revolução Industrial">
-            <img data-cover="8ano-m2" src="assets/previews/8ano-m2-1.jpg" alt="Capa real da aula As transformações decorrentes da Revolução Industrial" loading="lazy" />
+            <img data-cover="8ano-m2" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula As transformações decorrentes da Revolução Industrial" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.02</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1147,7 +1130,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="as origens do iluminismo">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m3" data-title="As origens do Iluminismo" data-meta="8º ano · Módulo 3 · 20 slides" data-add="As origens do Iluminismo (8º ano, Módulo 3)" aria-label="Ver prévia de As origens do Iluminismo">
-            <img data-cover="8ano-m3" src="assets/previews/8ano-m3-1.jpg" alt="Capa real da aula As origens do Iluminismo" loading="lazy" />
+            <img data-cover="8ano-m3" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula As origens do Iluminismo" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.03</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1163,7 +1146,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="os iluministas e suas influências nas sociedades atuais">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m4" data-title="Os iluministas e suas influências nas sociedades atuais" data-meta="8º ano · Módulo 4 · 20 slides" data-add="Os iluministas e suas influências nas sociedades atuais (8º ano, Módulo 4)" aria-label="Ver prévia de Os iluministas e suas influências nas sociedades atuais">
-            <img data-cover="8ano-m4" src="assets/previews/8ano-m4-1.jpg" alt="Capa real da aula Os iluministas e suas influências nas sociedades atuais" loading="lazy" />
+            <img data-cover="8ano-m4" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Os iluministas e suas influências nas sociedades atuais" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.04</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1179,7 +1162,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="a independência das treze colônias">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m5" data-title="A Independência das Treze Colônias" data-meta="8º ano · Módulo 5 · 20 slides" data-add="A Independência das Treze Colônias (8º ano, Módulo 5)" aria-label="Ver prévia de A Independência das Treze Colônias">
-            <img data-cover="8ano-m5" src="assets/previews/8ano-m5-1.jpg" alt="Capa real da aula A Independência das Treze Colônias" loading="lazy" />
+            <img data-cover="8ano-m5" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Independência das Treze Colônias" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.05</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1195,7 +1178,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="a frança pré-revolucionária">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m6" data-title="A França pré-revolucionária" data-meta="8º ano · Módulo 6 · 20 slides" data-add="A França pré-revolucionária (8º ano, Módulo 6)" aria-label="Ver prévia de A França pré-revolucionária">
-            <img data-cover="8ano-m6" src="assets/previews/8ano-m6-1.jpg" alt="Capa real da aula A França pré-revolucionária" loading="lazy" />
+            <img data-cover="8ano-m6" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A França pré-revolucionária" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.06</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1211,7 +1194,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="franca revolucionaria">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m7" data-title="A França revolucionária" data-meta="8º ano · Módulo 7 · 20 slides" data-add="A França revolucionária (8º ano, Módulo 7)" aria-label="Ver prévia de A França revolucionária">
-            <img data-cover="8ano-m7" src="assets/previews/8ano-m7-1.jpg" alt="Capa real da aula A França revolucionária" loading="lazy" />
+            <img data-cover="8ano-m7" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A França revolucionária" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.07</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1227,7 +1210,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="era napoleonica napoleao">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m8" data-title="A Era Napoleônica" data-meta="8º ano · Módulo 8 · 20 slides" data-add="A Era Napoleônica (8º ano, Módulo 8)" aria-label="Ver prévia de A Era Napoleônica">
-            <img data-cover="8ano-m8" src="assets/previews/8ano-m8-1.jpg" alt="Capa real da aula A Era Napoleônica" loading="lazy" />
+            <img data-cover="8ano-m8" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Era Napoleônica" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.08</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1243,7 +1226,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="independencias america espanhola bolivar san martin">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m9" data-title="Independências na América Espanhola" data-meta="8º ano · Módulo 9 · 20 slides" data-add="Independências na América Espanhola (8º ano, Módulo 9)" aria-label="Ver prévia de Independências na América Espanhola">
-            <img data-cover="8ano-m9" src="assets/previews/8ano-m9-1.jpg" alt="Capa real da aula Independências na América Espanhola" loading="lazy" />
+            <img data-cover="8ano-m9" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Independências na América Espanhola" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.09</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1259,7 +1242,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="america latina seculo xix caudilhismo juarez paraguai">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m10" data-title="A América Latina no Século XIX" data-meta="8º ano · Módulo 10 · 20 slides" data-add="A América Latina no Século XIX (8º ano, Módulo 10)" aria-label="Ver prévia de A América Latina no Século XIX">
-            <img data-cover="8ano-m10" src="assets/previews/8ano-m10-1.jpg" alt="Capa real da aula A América Latina no Século XIX" loading="lazy" />
+            <img data-cover="8ano-m10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A América Latina no Século XIX" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.10</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1275,7 +1258,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="marcha oeste guerra civil lincoln escravidao destino manifesto trilha lagrimas reconstrucao">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m11" data-title="Marcha para o Oeste e Guerra Civil nos Estados Unidos" data-meta="8º ano · Módulo 11 · 20 slides" data-add="Marcha para o Oeste e Guerra Civil nos Estados Unidos (8º ano, Módulo 11)" aria-label="Ver prévia de Marcha para o Oeste e Guerra Civil nos Estados Unidos">
-            <img data-cover="8ano-m11" src="assets/previews/8ano-m11-1.jpg" alt="Capa real da aula Marcha para o Oeste e Guerra Civil nos Estados Unidos" loading="lazy" />
+            <img data-cover="8ano-m11" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Marcha para o Oeste e Guerra Civil nos Estados Unidos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.11</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1291,7 +1274,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="corte portuguesa dom joao 1808 abertura dos portos rio de janeiro">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m12" data-title="A Transferência da Corte Portuguesa para o Brasil" data-meta="8º ano · Módulo 12 · 20 slides" data-add="A Transferência da Corte Portuguesa para o Brasil (8º ano, Módulo 12)" aria-label="Ver prévia de A Transferência da Corte Portuguesa para o Brasil">
-            <img data-cover="8ano-m12" src="assets/previews/8ano-m12-1.jpg" alt="Capa real da aula A Transferência da Corte Portuguesa para o Brasil" loading="lazy" />
+            <img data-cover="8ano-m12" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Transferência da Corte Portuguesa para o Brasil" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.12</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1307,7 +1290,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="independencia brasil dom pedro leopoldina fico bahia 1822">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m13" data-title="A Independência do Brasil" data-meta="8º ano · Módulo 13 · 20 slides" data-add="A Independência do Brasil (8º ano, Módulo 13)" aria-label="Ver prévia de A Independência do Brasil">
-            <img data-cover="8ano-m13" src="assets/previews/8ano-m13-1.jpg" alt="Capa real da aula A Independência do Brasil" loading="lazy" />
+            <img data-cover="8ano-m13" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Independência do Brasil" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.13</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1323,7 +1306,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="primeiro reinado dom pedro constituicao 1824 poder moderador cisplatina abdicacao">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m14" data-title="O Primeiro Reinado (1822-1831)" data-meta="8º ano · Módulo 14 · 20 slides" data-add="O Primeiro Reinado (1822-1831) (8º ano, Módulo 14)" aria-label="Ver prévia de O Primeiro Reinado (1822-1831)">
-            <img data-cover="8ano-m14" src="assets/previews/8ano-m14-1.jpg" alt="Capa real da aula O Primeiro Reinado (1822-1831)" loading="lazy" />
+            <img data-cover="8ano-m14" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Primeiro Reinado (1822-1831)" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.14</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1339,7 +1322,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="regencial cabanagem males farroupilha balaiada maioridade">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m15" data-title="O Período Regencial (1831-1840)" data-meta="8º ano · Módulo 15 · 20 slides" data-add="O Período Regencial (1831-1840) (8º ano, Módulo 15)" aria-label="Ver prévia de O Período Regencial (1831-1840)">
-            <img data-cover="8ano-m15" src="assets/previews/8ano-m15-1.jpg" alt="Capa real da aula O Período Regencial (1831-1840)" loading="lazy" />
+            <img data-cover="8ano-m15" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Período Regencial (1831-1840)" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.15</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1355,7 +1338,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="segundo reinado dom pedro ii lei de terras cafe ihgb nacao">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m16" data-title="O Segundo Reinado e a Construção da Nação Brasileira" data-meta="8º ano · Módulo 16 · 20 slides" data-add="O Segundo Reinado e a Construção da Nação Brasileira (8º ano, Módulo 16)" aria-label="Ver prévia de O Segundo Reinado e a Construção da Nação Brasileira">
-            <img data-cover="8ano-m16" src="assets/previews/8ano-m16-1.jpg" alt="Capa real da aula O Segundo Reinado e a Construção da Nação Brasileira" loading="lazy" />
+            <img data-cover="8ano-m16" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Segundo Reinado e a Construção da Nação Brasileira" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.16</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1371,7 +1354,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="café escravidão mauá ferrovias imigração abolicionismo ventre livre">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m17" data-title="Segundo Reinado: Economia e Sociedade" data-meta="8º ano · Módulo 17 · 20 slides" data-add="Segundo Reinado: Economia e Sociedade (8º ano, Módulo 17)" aria-label="Ver prévia de Segundo Reinado: Economia e Sociedade">
-            <img data-cover="8ano-m17" src="assets/previews/8ano-m17-1.jpg" alt="Capa real da aula Segundo Reinado: Economia e Sociedade" loading="lazy" />
+            <img data-cover="8ano-m17" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Segundo Reinado: Economia e Sociedade" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.17</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1387,7 +1370,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="politica externa segundo reinado paraguai triplice alianca lopez caxias riachuelo">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m18" data-title="A Política Externa no Segundo Reinado" data-meta="8º ano · Módulo 18 · 20 slides" data-add="A Política Externa no Segundo Reinado (8º ano, Módulo 18)" aria-label="Ver prévia de A Política Externa no Segundo Reinado">
-            <img data-cover="8ano-m18" src="assets/previews/8ano-m18-1.jpg" alt="Capa real da aula A Política Externa no Segundo Reinado" loading="lazy" />
+            <img data-cover="8ano-m18" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Política Externa no Segundo Reinado" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.18</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1403,7 +1386,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="crise imperio abolicao lei aurea republica questao religiosa militar positivismo">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m19" data-title="A Crise do Império" data-meta="8º ano · Módulo 19 · 20 slides" data-add="A Crise do Império (8º ano, Módulo 19)" aria-label="Ver prévia de A Crise do Império">
-            <img data-cover="8ano-m19" src="assets/previews/8ano-m19-1.jpg" alt="Capa real da aula A Crise do Império" loading="lazy" />
+            <img data-cover="8ano-m19" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Crise do Império" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.19</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1419,7 +1402,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="republica deodoro floriano encilhamento constituicao 1891 armada federalista">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m20" data-title="Proclamação da República e República da Espada" data-meta="8º ano · Módulo 20 · 20 slides" data-add="Proclamação da República e República da Espada (8º ano, Módulo 20)" aria-label="Ver prévia de Proclamação da República e República da Espada">
-            <img data-cover="8ano-m20" src="assets/previews/8ano-m20-1.jpg" alt="Capa real da aula Proclamação da República e República da Espada" loading="lazy" />
+            <img data-cover="8ano-m20" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Proclamação da República e República da Espada" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.20</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1435,7 +1418,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="revolucao industrial seculo xix ferrovias aco eletricidade cidades operarios sindicatos">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m21" data-title="A Expansão da Revolução Industrial no Século XIX" data-meta="8º ano · Módulo 21 · 20 slides" data-add="A Expansão da Revolução Industrial no Século XIX (8º ano, Módulo 21)" aria-label="Ver prévia de A Expansão da Revolução Industrial no Século XIX">
-            <img data-cover="8ano-m21" src="assets/previews/8ano-m21-1.jpg" alt="Capa real da aula A Expansão da Revolução Industrial no Século XIX" loading="lazy" />
+            <img data-cover="8ano-m21" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Expansão da Revolução Industrial no Século XIX" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.21</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1451,7 +1434,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="8" data-search="imperialismo africa asia berlim congo partilha india china resistencia colonial">
           <button class="deck-cover preview-open" type="button" data-preview="8ano-m22" data-title="O Imperialismo na África e na Ásia" data-meta="8º ano · Módulo 22 · 20 slides" data-add="O Imperialismo na África e na Ásia (8º ano, Módulo 22)" aria-label="Ver prévia de O Imperialismo na África e na Ásia">
-            <img data-cover="8ano-m22" src="assets/previews/8ano-m22-1.jpg" alt="Capa real da aula O Imperialismo na África e na Ásia" loading="lazy" />
+            <img data-cover="8ano-m22" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Imperialismo na África e na Ásia" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.8º.22</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1467,7 +1450,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="república oligárquica: estruturas">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m1" data-title="República Oligárquica: estruturas" data-meta="9º ano · Módulo 1 · 20 slides" data-add="República Oligárquica: estruturas (9º ano, Módulo 1)" aria-label="Ver prévia de República Oligárquica: estruturas">
-            <img data-cover="9ano-m1" src="assets/previews/9ano-m1-1.jpg" alt="Capa real da aula República Oligárquica: estruturas" loading="lazy" />
+            <img data-cover="9ano-m1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula República Oligárquica: estruturas" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.01</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1483,7 +1466,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="república oligárquica: movimentos sociais">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m2" data-title="República Oligárquica: movimentos sociais" data-meta="9º ano · Módulo 2 · 20 slides" data-add="República Oligárquica: movimentos sociais (9º ano, Módulo 2)" aria-label="Ver prévia de República Oligárquica: movimentos sociais">
-            <img data-cover="9ano-m2" src="assets/previews/9ano-m2-1.jpg" alt="Capa real da aula República Oligárquica: movimentos sociais" loading="lazy" />
+            <img data-cover="9ano-m2" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula República Oligárquica: movimentos sociais" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.02</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1499,7 +1482,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="a crise da república oligárquica">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m3" data-title="A crise da República Oligárquica" data-meta="9º ano · Módulo 3 · 20 slides" data-add="A crise da República Oligárquica (9º ano, Módulo 3)" aria-label="Ver prévia de A crise da República Oligárquica">
-            <img data-cover="9ano-m3" src="assets/previews/9ano-m3-1.jpg" alt="Capa real da aula A crise da República Oligárquica" loading="lazy" />
+            <img data-cover="9ano-m3" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A crise da República Oligárquica" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.03</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1515,7 +1498,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="as revoluções russas">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m4" data-title="As Revoluções Russas" data-meta="9º ano · Módulo 4 · 20 slides" data-add="As Revoluções Russas (9º ano, Módulo 4)" aria-label="Ver prévia de As Revoluções Russas">
-            <img data-cover="9ano-m4" src="assets/previews/9ano-m4-1.jpg" alt="Capa real da aula As Revoluções Russas" loading="lazy" />
+            <img data-cover="9ano-m4" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula As Revoluções Russas" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.04</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1531,7 +1514,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="os impactos da primeira guerra mundial">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m5" data-title="Os impactos da Primeira Guerra Mundial" data-meta="9º ano · Módulo 5 · 20 slides" data-add="Os impactos da Primeira Guerra Mundial (9º ano, Módulo 5)" aria-label="Ver prévia de Os impactos da Primeira Guerra Mundial">
-            <img data-cover="9ano-m5" src="assets/previews/9ano-m5-1.jpg" alt="Capa real da aula Os impactos da Primeira Guerra Mundial" loading="lazy" />
+            <img data-cover="9ano-m5" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Os impactos da Primeira Guerra Mundial" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.05</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1547,7 +1530,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="a crise de 1929 e seus desdobramentos">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m6" data-title="A crise de 1929 e seus desdobramentos" data-meta="9º ano · Módulo 6 · 20 slides" data-add="A crise de 1929 e seus desdobramentos (9º ano, Módulo 6)" aria-label="Ver prévia de A crise de 1929 e seus desdobramentos">
-            <img data-cover="9ano-m6" src="assets/previews/9ano-m6-1.jpg" alt="Capa real da aula A crise de 1929 e seus desdobramentos" loading="lazy" />
+            <img data-cover="9ano-m6" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A crise de 1929 e seus desdobramentos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.06</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1563,7 +1546,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="fascismo nazismo">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m7" data-title="O surgimento do fascismo e do nazismo" data-meta="9º ano · Módulo 7 · 20 slides" data-add="O surgimento do fascismo e do nazismo (9º ano, Módulo 7)" aria-label="Ver prévia de O surgimento do fascismo e do nazismo">
-            <img data-cover="9ano-m7" src="assets/previews/9ano-m7-1.jpg" alt="Capa real da aula O surgimento do fascismo e do nazismo" loading="lazy" />
+            <img data-cover="9ano-m7" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O surgimento do fascismo e do nazismo" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.07</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1579,7 +1562,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="segunda guerra mundial">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m8" data-title="A Segunda Guerra Mundial" data-meta="9º ano · Módulo 8 · 20 slides" data-add="A Segunda Guerra Mundial (9º ano, Módulo 8)" aria-label="Ver prévia de A Segunda Guerra Mundial">
-            <img data-cover="9ano-m8" src="assets/previews/9ano-m8-1.jpg" alt="Capa real da aula A Segunda Guerra Mundial" loading="lazy" />
+            <img data-cover="9ano-m8" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Segunda Guerra Mundial" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.08</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1595,7 +1578,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="era vargas 1930 estado novo">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m9" data-title="Era Vargas" data-meta="9º ano · Módulo 9 · 20 slides" data-add="Era Vargas (9º ano, Módulo 9)" aria-label="Ver prévia de Era Vargas">
-            <img data-cover="9ano-m9" src="assets/previews/9ano-m9-1.jpg" alt="Capa real da aula Era Vargas" loading="lazy" />
+            <img data-cover="9ano-m9" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Era Vargas" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.09</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1611,7 +1594,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="estado novo vargas ditadura 1937 clt">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m10" data-title="A Ditadura do Estado Novo" data-meta="9º ano · Módulo 10 · 20 slides" data-add="A Ditadura do Estado Novo (9º ano, Módulo 10)" aria-label="Ver prévia de A Ditadura do Estado Novo">
-            <img data-cover="9ano-m10" src="assets/previews/9ano-m10-1.jpg" alt="Capa real da aula A Ditadura do Estado Novo" loading="lazy" />
+            <img data-cover="9ano-m10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Ditadura do Estado Novo" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.10</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1627,7 +1610,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="guerra fria cortina de ferro otan pacto de varsovia coreia churchill">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m11" data-title="A Guerra Fria: Origem e Estruturação dos Blocos" data-meta="9º ano · Módulo 11 · 20 slides" data-add="A Guerra Fria: Origem e Estruturação dos Blocos (9º ano, Módulo 11)" aria-label="Ver prévia de A Guerra Fria: Origem e Estruturação dos Blocos">
-            <img data-cover="9ano-m11" src="assets/previews/9ano-m11-1.jpg" alt="Capa real da aula A Guerra Fria: Origem e Estruturação dos Blocos" loading="lazy" />
+            <img data-cover="9ano-m11" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Guerra Fria: Origem e Estruturação dos Blocos" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.11</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1643,7 +1626,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="guerra fria cuba vietna descolonizacao bandung revolucoes">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m12" data-title="A Guerra Fria: as Revoluções pelo Mundo" data-meta="9º ano · Módulo 12 · 20 slides" data-add="A Guerra Fria: as Revoluções pelo Mundo (9º ano, Módulo 12)" aria-label="Ver prévia de A Guerra Fria: as Revoluções pelo Mundo">
-            <img data-cover="9ano-m12" src="assets/previews/9ano-m12-1.jpg" alt="Capa real da aula A Guerra Fria: as Revoluções pelo Mundo" loading="lazy" />
+            <img data-cover="9ano-m12" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Guerra Fria: as Revoluções pelo Mundo" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.12</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1659,7 +1642,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="ditadura militar golpe 1964 chile argentina condor repressao">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m13" data-title="Ditaduras Militares na América Latina" data-meta="9º ano · Módulo 13 · 20 slides" data-add="Ditaduras Militares na América Latina (9º ano, Módulo 13)" aria-label="Ver prévia de Ditaduras Militares na América Latina">
-            <img data-cover="9ano-m13" src="assets/previews/9ano-m13-1.jpg" alt="Capa real da aula Ditaduras Militares na América Latina" loading="lazy" />
+            <img data-cover="9ano-m13" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Ditaduras Militares na América Latina" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.13</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1675,7 +1658,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="descolonizacao independencia africa asia gandhi bandung argelia mandela">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m14" data-title="Movimentos de Libertação na África e na Ásia" data-meta="9º ano · Módulo 14 · 20 slides" data-add="Movimentos de Libertação na África e na Ásia (9º ano, Módulo 14)" aria-label="Ver prévia de Movimentos de Libertação na África e na Ásia">
-            <img data-cover="9ano-m14" src="assets/previews/9ano-m14-1.jpg" alt="Capa real da aula Movimentos de Libertação na África e na Ásia" loading="lazy" />
+            <img data-cover="9ano-m14" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Movimentos de Libertação na África e na Ásia" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.14</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1691,7 +1674,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="dutra vargas petrobras carta-testamento queremismo">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m15" data-title="República Democrática: Governos Dutra e Vargas" data-meta="9º ano · Módulo 15 · 20 slides" data-add="República Democrática: Governos Dutra e Vargas (9º ano, Módulo 15)" aria-label="Ver prévia de República Democrática: Governos Dutra e Vargas">
-            <img data-cover="9ano-m15" src="assets/previews/9ano-m15-1.jpg" alt="Capa real da aula República Democrática: Governos Dutra e Vargas" loading="lazy" />
+            <img data-cover="9ano-m15" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula República Democrática: Governos Dutra e Vargas" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.15</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1707,7 +1690,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="juscelino kubitschek jk brasilia plano de metas candangos desenvolvimentismo">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m16" data-title="República Democrática: O Governo de Juscelino Kubitschek" data-meta="9º ano · Módulo 16 · 20 slides" data-add="República Democrática: O Governo de Juscelino Kubitschek (9º ano, Módulo 16)" aria-label="Ver prévia de República Democrática: O Governo de Juscelino Kubitschek">
-            <img data-cover="9ano-m16" src="assets/previews/9ano-m16-1.jpg" alt="Capa real da aula República Democrática: O Governo de Juscelino Kubitschek" loading="lazy" />
+            <img data-cover="9ano-m16" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula República Democrática: O Governo de Juscelino Kubitschek" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.16</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1723,7 +1706,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="jânio quadros renúncia vassoura política externa independente legalidade">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m17" data-title="O Governo de Jânio Quadros" data-meta="9º ano · Módulo 17 · 20 slides" data-add="O Governo de Jânio Quadros (9º ano, Módulo 17)" aria-label="Ver prévia de O Governo de Jânio Quadros">
-            <img data-cover="9ano-m17" src="assets/previews/9ano-m17-1.jpg" alt="Capa real da aula O Governo de Jânio Quadros" loading="lazy" />
+            <img data-cover="9ano-m17" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Governo de Jânio Quadros" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.17</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1739,7 +1722,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="joao goulart jango reformas base golpe 1964 plebiscito parlamentarismo">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m18" data-title="O Governo João Goulart (1961-1964)" data-meta="9º ano · Módulo 18 · 20 slides" data-add="O Governo João Goulart (1961-1964) (9º ano, Módulo 18)" aria-label="Ver prévia de O Governo João Goulart (1961-1964)">
-            <img data-cover="9ano-m18" src="assets/previews/9ano-m18-1.jpg" alt="Capa real da aula O Governo João Goulart (1961-1964)" loading="lazy" />
+            <img data-cover="9ano-m18" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula O Governo João Goulart (1961-1964)" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.18</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1755,7 +1738,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="ditadura castelo branco costa e silva ai-5 1968 repressao arrocho">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m19" data-title="Ditadura Civil-Militar: Castelo Branco e Costa e Silva" data-meta="9º ano · Módulo 19 · 20 slides" data-add="Ditadura Civil-Militar: Castelo Branco e Costa e Silva (9º ano, Módulo 19)" aria-label="Ver prévia de Ditadura Civil-Militar: Castelo Branco e Costa e Silva">
-            <img data-cover="9ano-m19" src="assets/previews/9ano-m19-1.jpg" alt="Capa real da aula Ditadura Civil-Militar: Castelo Branco e Costa e Silva" loading="lazy" />
+            <img data-cover="9ano-m19" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Ditadura Civil-Militar: Castelo Branco e Costa e Silva" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.19</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1771,7 +1754,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="medici ditadura anos de chumbo milagre economico censura araguaia copa 1970 doi-codi">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m20" data-title="Ditadura Civil-Militar: o Governo Médici" data-meta="9º ano · Módulo 20 · 20 slides" data-add="Ditadura Civil-Militar: o Governo Médici (9º ano, Módulo 20)" aria-label="Ver prévia de Ditadura Civil-Militar: o Governo Médici">
-            <img data-cover="9ano-m20" src="assets/previews/9ano-m20-1.jpg" alt="Capa real da aula Ditadura Civil-Militar: o Governo Médici" loading="lazy" />
+            <img data-cover="9ano-m20" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Ditadura Civil-Militar: o Governo Médici" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.20</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1787,7 +1770,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="geisel ditadura distensao abertura ai-5 pacote abril lei falcao ii pnd">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m21" data-title="Ditadura Civil-Militar: o Governo Geisel" data-meta="9º ano · Módulo 21 · 20 slides" data-add="Ditadura Civil-Militar: o Governo Geisel (9º ano, Módulo 21)" aria-label="Ver prévia de Ditadura Civil-Militar: o Governo Geisel">
-            <img data-cover="9ano-m21" src="assets/previews/9ano-m21-1.jpg" alt="Capa real da aula Ditadura Civil-Militar: o Governo Geisel" loading="lazy" />
+            <img data-cover="9ano-m21" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula Ditadura Civil-Militar: o Governo Geisel" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.21</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1803,7 +1786,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
         </article>
 <article class="deck reveal" data-year="9" data-search="transicao democracia figueiredo sarney anistia diretas ja constituicao 1988 nova republica">
           <button class="deck-cover preview-open" type="button" data-preview="9ano-m22" data-title="A Transição para a Democracia: Figueiredo e Sarney" data-meta="9º ano · Módulo 22 · 20 slides" data-add="A Transição para a Democracia: Figueiredo e Sarney (9º ano, Módulo 22)" aria-label="Ver prévia de A Transição para a Democracia: Figueiredo e Sarney">
-            <img data-cover="9ano-m22" src="assets/previews/9ano-m22-1.jpg" alt="Capa real da aula A Transição para a Democracia: Figueiredo e Sarney" loading="lazy" />
+            <img data-cover="9ano-m22" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Capa real da aula A Transição para a Democracia: Figueiredo e Sarney" loading="lazy" />
             <span class="status ok">R$ 10 · avulsa</span>
             <span class="callno">CHAMADA H.9º.22</span>
             <span class="preview-hint">Ver prévia · capa + 2 slides</span>
@@ -1908,7 +1891,7 @@ footer.site{background:var(--ink);color:#cfc3ab;padding:64px 0 110px;margin-top:
 </div></section>
 
 <div class="wrap"><div class="closing reveal">
-<div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sealPath2" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="58" fill="#16110c"/><text fill="#f7efdb" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2.5"><textPath href="#sealPath2">FUNDADOR VITALÍCIO · ACERVO HERMES · </textPath></text></svg><div class="seal-core"><small>NA ABERTURA</small><b>R$ 150</b></div></div>
+
 <h2>Seu 2027 pronto <em>antes</em> da volta às aulas.</h2>
 <p>Fundador vitalício por R$ 150 na abertura, depois R$ 250. Sem data de fechamento anunciada: vale o preço do momento da compra.</p>
 <a class="btn btn-pill" href="#comprar" style="background:#fff;color:var(--ox);border-color:#fff">Quero ser fundador →</a>
